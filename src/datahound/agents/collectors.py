@@ -44,7 +44,7 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "7"  # bump when behaviour changes: it invalidates cached results
+    version = "8"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)
@@ -129,6 +129,8 @@ class CFPBComplaintsCollector(Agent):
                         break
                     seen.update(r["complaint_id"] for r in fresh)
                     rows.extend(fresh)
+                if len(rows) != total:
+                    ctx.log.warning("%s..%s: kept %d of %d", lo, hi, len(rows), total)
                 return rows, total, failures
                 while len(rows) < min(total, max_window):  # one day larger than a page
                     res = await fetcher.get(
@@ -149,6 +151,8 @@ class CFPBComplaintsCollector(Agent):
                         break
                     seen.update(r["complaint_id"] for r in fresh)
                     rows.extend(fresh)
+                if len(rows) != total:
+                    ctx.log.warning("%s..%s: kept %d of %d", lo, hi, len(rows), total)
                 return rows, total, failures
 
             async def one_month(start: date) -> tuple[list[dict[str, Any]], int, int]:
