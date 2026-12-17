@@ -1,21 +1,22 @@
 {
   "pipeline": "payments_radar",
-  "run_id": "20261217T171014Z-db894f",
+  "run_id": "20261217T171713Z-de4026",
   "status": "succeeded",
-  "started_at": "2026-12-17T17:10:14.682697+00:00",
-  "seconds": 266.438,
+  "started_at": "2026-12-17T17:17:13.810735+00:00",
+  "seconds": 0.905,
   "counts": {
-    "succeeded": 15
+    "cached": 13,
+    "succeeded": 2
   },
   "tasks": {
     "collect_complaints": {
       "agent": "cfpb_complaints",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [],
       "fingerprint": "b720431a9d0ab5c4f8ac",
-      "seconds": 240.995,
+      "seconds": 0.025,
       "error": null,
       "metrics": {
         "records": 175446,
@@ -46,12 +47,12 @@
     },
     "crawl_enforcement": {
       "agent": "enforcement_crawler",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [],
       "fingerprint": "7eb37d6f4049985b5525",
-      "seconds": 17.087,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "listing_pages": 17,
@@ -75,14 +76,14 @@
     },
     "validate": {
       "agent": "validator",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "collect_complaints"
       ],
       "fingerprint": "a3d956cda0260c9a943b",
-      "seconds": 1.616,
+      "seconds": 0.006,
       "error": null,
       "metrics": {
         "input_rows": 175446,
@@ -116,15 +117,15 @@
     },
     "scout": {
       "agent": "enforcement_scout",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate",
         "crawl_enforcement"
       ],
       "fingerprint": "b818d0ab4e92efac313c",
-      "seconds": 0.322,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "actions_considered": 386,
@@ -148,14 +149,14 @@
     },
     "spikes": {
       "agent": "spike_detector",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate"
       ],
       "fingerprint": "582308f6f7262259fe2e",
-      "seconds": 0.354,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "companies_scanned": 23,
@@ -183,14 +184,14 @@
     },
     "relief": {
       "agent": "relief_model",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate"
       ],
       "fingerprint": "80466a920027d2f1885c",
-      "seconds": 1.59,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "status": "ok",
@@ -221,8 +222,8 @@
     },
     "link": {
       "agent": "enforcement_linker",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate",
@@ -230,7 +231,7 @@
         "scout"
       ],
       "fingerprint": "5d43358aaf853f950a64",
-      "seconds": 0.521,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "companies": 516,
@@ -278,7 +279,7 @@
         "link"
       ],
       "fingerprint": "0e6659ec28f395e8074e",
-      "seconds": 1.894,
+      "seconds": 0.861,
       "error": null,
       "metrics": {
         "summary_writer": "template",
@@ -330,7 +331,7 @@
         "report"
       ],
       "fingerprint": "5c7ef1deeaf0bf35e96a",
-      "seconds": 0.004,
+      "seconds": 0.006,
       "error": null,
       "metrics": {
         "numbers_checked": 126,
@@ -354,12 +355,12 @@
     },
     "scout.detail_00": {
       "agent": "enforcement_detail",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": "scout",
       "needs": [],
       "fingerprint": "b4805d6ac413e382368c",
-      "seconds": 10.069,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "parsed": 10,
@@ -376,12 +377,12 @@
     },
     "scout.detail_01": {
       "agent": "enforcement_detail",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": "scout",
       "needs": [],
       "fingerprint": "722258058042c80a2242",
-      "seconds": 9.362,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "parsed": 10,
@@ -398,12 +399,12 @@
     },
     "scout.detail_02": {
       "agent": "enforcement_detail",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": "scout",
       "needs": [],
       "fingerprint": "e06f046d7990ac45f5c4",
-      "seconds": 9.277,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "parsed": 10,
@@ -420,12 +421,12 @@
     },
     "scout.detail_03": {
       "agent": "enforcement_detail",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": "scout",
       "needs": [],
       "fingerprint": "f923c5bba5be6dfaadb4",
-      "seconds": 9.748,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "parsed": 10,
@@ -442,12 +443,12 @@
     },
     "scout.detail_04": {
       "agent": "enforcement_detail",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": "scout",
       "needs": [],
       "fingerprint": "99218a17b94e86738262",
-      "seconds": 9.747,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "parsed": 10,
@@ -464,12 +465,12 @@
     },
     "scout.detail_05": {
       "agent": "enforcement_detail",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": "scout",
       "needs": [],
       "fingerprint": "7482a724eb82a164409a",
-      "seconds": 9.466,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "parsed": 10,
