@@ -105,16 +105,17 @@ Every benchmark runs locally, with fixed seeds, against a fake of the CFPB site 
 
 **Crawling a hostile site.** 60 detail pages; the server fails 15% of requests with 503,
 answers 429 to anyone faster than 60 requests a second, stalls 5% of responses, and links
-to pages robots.txt forbids. Mean of 3 runs.
+to pages robots.txt forbids. Mean of 3 runs; the fake server's timing is real, so figures
+move a little from run to run.
 
 | Crawler | Pages recovered | robots.txt violations | 429s triggered | Requests |
 |---|---:|---:|---:|---:|
-| Naive `asyncio.gather` | 1.7 / 60 | 1.3 | 27.0 | 32 |
-| Naive + 3 fixed-delay retries | 24.0 / 60 | 7.0 | 179.3 | 213 |
-| **DataHound** | **60 / 60** | **0** | **0** | 76 |
+| Naive `asyncio.gather` | 2.0 / 60 | 1.3 | 24.0 | 28 |
+| Naive + 3 fixed-delay retries | 24.3 / 60 | 8.0 | 184.3 | 218 |
+| **DataHound** | **60 / 60** | **0** | **0.7** | 78 |
 
 Retrying harder without slowing down makes things worse: the naive crawler with retries
-sends almost 3x the requests, triggers 179 rate-limit responses and still loses most pages.
+sends almost 3x the requests, triggers 184 rate-limit responses and still loses most pages.
 
 **Finding spikes.** 50 trials x 40 companies x 36 months of Poisson counts with trend and
 seasonality, 2,057 injected spikes of 2x to 4x.
