@@ -9,7 +9,21 @@ enforcement actions, and writes a brief in which every number is checked against
 [![Payments radar](https://github.com/AmpanaJayaram/datahound-/actions/workflows/radar.yml/badge.svg)](https://github.com/AmpanaJayaram/datahound-/actions/workflows/radar.yml)
 
 <!-- LIVE-RESULTS:START -->
-Latest report on live data: [`reports/latest/brief.md`](reports/latest/brief.md)
+**Latest live run (December 2026, 36 months of real CFPB data):**
+
+| | |
+|---|---|
+| Complaints collected | **140,402 of 140,402** the API reports (none missing, none duplicated, 0 failed rows) |
+| Enforcement actions indexed | 386, from 17 listing pages; 60 detail pages parsed by 6 spawned agents |
+| Spikes flagged | 64 company-months across 26 companies; the largest is Early Warning Services (Zelle) in January 2025 at 16,521 complaints, 479x its usual month, weeks after the CFPB sued it on December 20, 2024 |
+| Who gets money back | ROC-AUC **0.851** on 26,566 complaints from 8 later months it never saw, vs 0.795 for a company-only baseline; the top tenth it ranks get relief 34.1% of the time vs 8.9% overall (3.8x) |
+| Enforcement links | 15 complained-about companies also appear in CFPB actions, with $5.47 billion in civil penalties between them |
+| Brief checked by the critic | 126 numbers, **126 grounded** (score 1.0) |
+
+![A live run, replayed from its event log](docs/demo.gif)
+
+Full report: [`reports/latest/brief.md`](reports/latest/brief.md) ·
+[facts](reports/latest/facts.json) · [run summary](reports/latest/RUN.md)
 <!-- LIVE-RESULTS:END -->
 
 ## Why this exists
@@ -127,6 +141,21 @@ The [Payments radar workflow](.github/workflows/radar.yml) runs the pipeline on 
 data every Monday and commits the result to [`reports/latest/`](reports/latest/):
 [`brief.md`](reports/latest/brief.md), [`facts.json`](reports/latest/facts.json), the
 [run summary](reports/latest/RUN.md) and the full [manifest](reports/latest/manifest.json).
+
+**What the live API taught the collector.** The first live run "succeeded" and was wrong:
+it kept 42,425 unique complaints out of about 180,000 rows fetched, because the API
+ignores the `frm` offset and returns the same first page every time. Each fix was found from
+the run's own logs and then built into the offline fake site, so the tests now fail the way
+the real API does:
+
+1. Windows are split by days until each fits in one page (`date_received_max` turned out
+   to be inclusive, so the windows no longer overlap).
+2. A single day bigger than a page (a mass-complaint event in January 2025 brought up to
+   14,490 in one day) is paged with `search_after` cursors taken from each hit's sort values.
+3. A day deeper than the search index's 10,000-row window is finished from the other end,
+   in ascending order, until the two halves meet.
+4. Every window that comes back short of the API's own count is logged, and the run
+   reports `records` next to `available`, so a gap can't hide behind a green check.
 
 ## Run it
 
