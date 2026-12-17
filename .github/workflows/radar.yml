@@ -1,10 +1,14 @@
-# Runs the payments radar on live CFPB data every Monday, and on demand.
+# Runs the payments radar on live CFPB data every Monday, on demand, and when the
+# pipeline code changes.
 # The published report is committed to reports/latest so the README always shows
 # the numbers from the newest real run.
 name: Payments radar (live data)
 
 on:
   workflow_dispatch:
+  push:  # re-run on live data whenever the pipeline code changes
+    branches: [main]
+    paths: ["src/**", "pipelines/**", ".github/workflows/radar.yml"]
   schedule:
     - cron: "17 13 * * 1"  # Mondays 13:17 UTC
 
