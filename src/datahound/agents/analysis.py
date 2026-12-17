@@ -228,6 +228,7 @@ def train_relief_model(
 
 class ReliefModel(Agent):
     name = "relief_model"
+    version = "2"
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         result = train_relief_model(

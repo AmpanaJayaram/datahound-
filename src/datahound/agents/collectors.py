@@ -44,7 +44,7 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "2"
+    version = "3"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)

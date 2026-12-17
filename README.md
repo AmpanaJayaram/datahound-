@@ -95,12 +95,12 @@ to pages robots.txt forbids. Mean of 3 runs.
 
 | Crawler | Pages recovered | robots.txt violations | 429s triggered | Requests |
 |---|---:|---:|---:|---:|
-| Naive `asyncio.gather` | 1.3 / 60 | 1.3 | 24.7 | 28 |
-| Naive + 3 fixed-delay retries | 23.0 / 60 | 7.3 | 191.0 | 222 |
-| **DataHound** | **60 / 60** | **0** | **0.3** | 76 |
+| Naive `asyncio.gather` | 1.7 / 60 | 1.3 | 27.0 | 32 |
+| Naive + 3 fixed-delay retries | 24.0 / 60 | 7.0 | 179.3 | 213 |
+| **DataHound** | **60 / 60** | **0** | **0** | 76 |
 
 Retrying harder without slowing down makes things worse: the naive crawler with retries
-sends 3x the requests, triggers 191 rate-limit responses and still loses most pages.
+sends almost 3x the requests, triggers 179 rate-limit responses and still loses most pages.
 
 **Finding spikes.** 50 trials x 40 companies x 36 months of Poisson counts with trend and
 seasonality, 2,057 injected spikes of 2x to 4x.
@@ -118,7 +118,7 @@ standard deviation for a year. Median and MAD barely move.
 alarms** on 6 clean texts. All four misses were wrong figures that happened to equal another
 true figure in the facts, the known limit of checking values without context.
 
-**Caching.** The full pipeline offline: 4.8 s and 131 HTTP requests cold, **0.22 s and 0
+**Caching.** The full pipeline offline: 5.4 s and 155 HTTP requests cold, **0.21 s and 0
 requests** warm (13 of 15 tasks restored; the reporter and critic always re-run).
 
 ### Live run
