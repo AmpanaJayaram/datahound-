@@ -1,0 +1,67 @@
+# Payments complaint radar: CFPB complaints about money transfers, payment apps and
+# virtual currency, cross-checked against CFPB enforcement actions.
+name: payments_radar
+
+settings:
+  fetch:
+    requests_per_second: 1.0      # per host; robots.txt Crawl-delay wins if larger
+    concurrency: 4
+    max_retries: 5
+    timeout: 60
+    cache_dir: .cache/http
+    cache_max_age: 86400          # reuse responses for a day, then revalidate (ETag)
+
+tasks:
+  - id: collect_complaints
+    agent: cfpb_complaints
+    retries: 2
+    with:
+      months: 36
+      page_size: 1000
+
+  - id: crawl_enforcement
+    agent: enforcement_crawler
+    retries: 2
+    with:
+      max_pages: 40
+
+  - id: validate
+    agent: validator
+    needs: [collect_complaints]
+    with:
+      min_rows: 5000
+      max_invalid_rate: 0.02
+
+  - id: scout
+    agent: enforcement_scout      # decides which detail pages to fetch, then spawns
+    needs: [validate, crawl_enforcement]
+    with:
+      top_companies: 60
+      max_details: 60
+      batch_size: 10
+
+  - id: spikes
+    agent: spike_detector
+    needs: [validate]
+    with:
+      min_company_total: 200
+      z_threshold: 3.5
+      min_ratio: 1.5
+
+  - id: relief
+    agent: relief_model
+    needs: [validate]
+
+  - id: link
+    agent: enforcement_linker
+    needs: [validate, spikes, scout]   # waits for every detail task the scout spawned
+
+  - id: report
+    agent: reporter
+    needs: [collect_complaints, crawl_enforcement, validate, spikes, relief, link]
+    cache: false
+
+  - id: critic
+    agent: critic
+    needs: [report]
+    cache: false
