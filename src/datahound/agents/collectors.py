@@ -44,14 +44,14 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "6"  # bump when behaviour changes: it invalidates cached results
+    version = "7"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)
         months = int(self.params.get("months", 24))
         page_size = int(self.params.get("page_size", 1000))
         size = page_size
-        max_window = int(self.params.get("max_window", 10_000))
+        max_window = int(self.params.get("max_window", 100_000))
         api = self.params.get("api_url", cfpb.COMPLAINTS_API)
         end = (
             date.fromisoformat(self.params["end"])
@@ -102,26 +102,27 @@ class CFPBComplaintsCollector(Agent):
                 rows = list(page)
                 seen = {r["complaint_id"] for r in rows}
                 failures = 0
-                template = cfpb.break_point(first, 2)
-                template_row = page[used - 1] if template and len(page) >= used else None
+                payload = first
                 while len(rows) < min(total, max_window):  # one day larger than a page
                     query = cfpb.complaints_query(product, lo, hi, len(rows), size)
-                    if template and template_row:
-                        query["search_after"] = cfpb.cursor_after(template, template_row, rows[-1])
+                    cursor = cfpb.next_cursor(payload)
+                    if cursor:
+                        query["search_after"] = cursor
                     res = await fetcher.get(api, query)
                     if not res.ok:
                         failures += 1
                         break
+                    payload = res.json()
                     fresh = [
                         r
-                        for r in cfpb.parse_complaints_page(res.json())[0]
+                        for r in cfpb.parse_complaints_page(payload)[0]
                         if r["complaint_id"] not in seen
                     ]
                     if not fresh:
                         ctx.log.warning(
-                            "%s: paging stalled (cursor template %s); kept %d of %d",
+                            "%s: paging stalled (cursor %s); kept %d of %d",
                             lo,
-                            template,
+                            cursor,
                             len(rows),
                             total,
                         )

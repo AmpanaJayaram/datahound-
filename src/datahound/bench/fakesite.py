@@ -298,14 +298,10 @@ class FakeCFPB:
             ms, cid = (int(x) for x in after.split("_"))
             rows = [r for r in rows if self._sort_key(r) < (ms, cid)]
             frm = 0
-        hits = [{"_source": r} for r in rows[frm : frm + size]]
-        points = {}
-        if self.supports_search_after and not after:
-            for page in range(2, min(3, -(-matched // size)) + 1):  # first pages only
-                points[str(page)] = list(self._sort_key(rows[(page - 1) * size - 1]))
+        hits = [{"_source": r, "sort": list(self._sort_key(r))} for r in rows[frm : frm + size]]
         body = {
             "hits": {"total": {"value": matched, "relation": "eq"}, "hits": hits},
-            "_meta": {"license": "CC0", "break_points": points},
+            "_meta": {"license": "CC0"},
         }
         self.counters["api_pages"] += 1
         return 200, {"Content-Type": "application/json"}, json.dumps(body).encode()
