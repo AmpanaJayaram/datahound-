@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import UTC, date, datetime
+import math
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -62,36 +63,66 @@ class CFPBComplaintsCollector(Agent):
         async with make_fetcher(ctx) as fetcher:
 
             async def window(lo: date, hi: date) -> tuple[list[dict[str, Any]], int, int]:
-                """All complaints received in [lo, hi). The search index pages at most
-                10,000 results deep, so a window holding more is split in half."""
+                """All complaints received from ``lo`` to ``hi``, both inclusive.
+
+                The live API ignores the ``frm`` offset (every page comes back the same), so
+                the reliable way to get everything is to make windows small enough to fit in
+                one page: a window holding more rows than one page is split by days and each
+                part fetched on its own. Offsets are still tried for a single day that
+                overflows, and abandoned as soon as a page brings nothing new.
+                """
                 nonlocal size
-                rows: list[dict[str, Any]] = []
-                frm, total, failures = 0, None, 0
-                while total is None or frm < min(total, max_window):
-                    used = size
-                    res = await fetcher.get(api, cfpb.complaints_query(product, lo, hi, frm, used))
-                    if res.status == 400 and used > 100:
-                        size = 100  # the server rejected the page size: fall back
-                        continue
+                used = size
+                res = await fetcher.get(api, cfpb.complaints_query(product, lo, hi, 0, used))
+                if res.status == 400 and used > 100:
+                    size = 100  # the server rejected the page size: fall back
+                    return await window(lo, hi)
+                if not res.ok:
+                    ctx.log.warning("window %s..%s failed: %s", lo, hi, res.error)
+                    return [], 0, 1
+                page, total = cfpb.parse_complaints_page(res.json())
+                days = (hi - lo).days + 1
+                if total > len(page) and days > 1:
+                    parts = min(days, math.ceil(total / (used * 0.8)))
+                    edges = [lo + timedelta(days=round(i * days / parts)) for i in range(parts + 1)]
+                    results = await asyncio.gather(
+                        *(
+                            window(edges[i], edges[i + 1] - timedelta(days=1))
+                            for i in range(parts)
+                            if edges[i + 1] > edges[i]
+                        )
+                    )
+                    return (
+                        [r for rows, _, _ in results for r in rows],
+                        sum(t for _, t, _ in results),
+                        sum(f for _, _, f in results),
+                    )
+                rows = list(page)
+                seen = {r["complaint_id"] for r in rows}
+                failures = 0
+                while len(rows) < min(total, max_window):  # one day larger than a page
+                    res = await fetcher.get(
+                        api, cfpb.complaints_query(product, lo, hi, len(rows), size)
+                    )
                     if not res.ok:
                         failures += 1
-                        ctx.log.warning("window %s..%s page %s failed: %s", lo, hi, frm, res.error)
                         break
-                    page, total = cfpb.parse_complaints_page(res.json())
-                    if total > max_window and (hi - lo).days > 1 and frm == 0:
-                        mid = lo + (hi - lo) // 2
-                        (a, ta, fa), (b, tb, fb) = await asyncio.gather(
-                            window(lo, mid), window(mid, hi)
+                    fresh = [
+                        r
+                        for r in cfpb.parse_complaints_page(res.json())[0]
+                        if r["complaint_id"] not in seen
+                    ]
+                    if not fresh:
+                        ctx.log.warning(
+                            "%s: server ignores offsets; kept %d of %d", lo, len(rows), total
                         )
-                        return a + b, ta + tb, fa + fb
-                    if not page:
                         break
-                    rows.extend(page)
-                    frm += len(page)
-                return rows, total or 0, failures
+                    seen.update(r["complaint_id"] for r in fresh)
+                    rows.extend(fresh)
+                return rows, total, failures
 
             async def one_month(start: date) -> tuple[list[dict[str, Any]], int, int]:
-                return await window(start, _next_month(start))
+                return await window(start, _next_month(start) - timedelta(days=1))
 
             results = await asyncio.gather(*(one_month(s) for s in starts))
 

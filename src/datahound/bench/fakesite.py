@@ -187,6 +187,7 @@ class FakeCFPB:
     faults: Faults = field(default_factory=Faults)
     robots_txt: str = ROBOTS
     max_page_size: int = 10_000
+    honor_offsets: bool = False  # the live API ignores ``frm``; so does this fake by default
     counters: Counter[str] = field(default_factory=Counter)
 
     def __post_init__(self) -> None:
@@ -278,9 +279,9 @@ class FakeCFPB:
         size = int(q.get("size", ["25"])[0])
         if size > self.max_page_size:
             return 400, {}, b'{"error": "size too large"}'
-        frm = int(q.get("frm", ["0"])[0])
+        frm = int(q.get("frm", ["0"])[0]) if self.honor_offsets else 0
         lo, hi = q.get("date_received_min", [""])[0], q.get("date_received_max", ["9999"])[0]
-        rows = [r for r in self._by_date if lo <= r["date_received"][:10] < hi]
+        rows = [r for r in self._by_date if lo <= r["date_received"][:10] <= hi]
         hits = [{"_source": r} for r in rows[frm : frm + size]]
         body = {
             "hits": {"total": {"value": len(rows), "relation": "eq"}, "hits": hits},

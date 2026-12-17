@@ -201,7 +201,12 @@ def train_relief_model(
     order = np.argsort(-coefs)
 
     def label(n: str) -> str:
-        return n.removeprefix("cat__").replace("_", " = ", 1)
+        n = n.removeprefix("cat__")
+        for feat in sorted(FEATURES, key=len, reverse=True):
+            if n.startswith(feat + "_"):
+                name = "company" if feat == "company_top" else feat.replace("_", " ")
+                return f"{name} = {n[len(feat) + 1 :]}"
+        return n
 
     return {
         "status": "ok",

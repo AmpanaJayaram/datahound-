@@ -42,7 +42,7 @@ def complaints_query(product: str, start: date, end: date, frm: int, size: int) 
     return {
         "product": product,
         "date_received_min": start.isoformat(),
-        "date_received_max": end.isoformat(),  # exclusive upper bound in the API
+        "date_received_max": end.isoformat(),  # inclusive in the live API
         "frm": frm,
         "size": size,
         "no_aggs": "true",

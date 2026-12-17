@@ -63,7 +63,7 @@ def test_cli_run_publishes(tmp_path, monkeypatch):
     assert json.loads((pub / "critic_report.json").read_text())["passed"]
 
 
-async def test_collector_splits_windows_past_the_paging_limit(tmp_path):
+async def test_collector_gets_everything_when_the_server_ignores_offsets(tmp_path):
     from datahound.agents.collectors import CFPBComplaintsCollector
     from datahound.bench.fakesite import API_PATH, FakeCFPB, synth_complaints
     from datahound.core import AgentContext, Inputs
@@ -71,7 +71,7 @@ async def test_collector_splits_windows_past_the_paging_limit(tmp_path):
     rows = synth_complaints(months=3, seed=5)
     with FakeCFPB(rows, max_page_size=100) as site:
         agent = CFPBComplaintsCollector(
-            api_url=site.url + API_PATH, months=3, end="2026-12-01", page_size=1000, max_window=250
+            api_url=site.url + API_PATH, months=3, end="2026-12-01", page_size=1000
         )
         ctx = AgentContext(
             "r",
@@ -84,3 +84,4 @@ async def test_collector_splits_windows_past_the_paging_limit(tmp_path):
     got = out.artifacts["complaints_raw"]
     assert len(got) == len(rows) == len({r["complaint_id"] for r in got})
     assert out.metrics["failed_pages"] == 0
+    assert out.metrics["available"] == len(rows)
