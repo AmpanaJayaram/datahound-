@@ -1,0 +1,98 @@
+{
+  "crawler": {
+    "setup": {
+      "site": "local fake CFPB enforcement site, 60 detail pages",
+      "faults": {
+        "error_rate": 0.15,
+        "rate_limit_rps": 60,
+        "retry_after": 1,
+        "slow_rate": 0.05,
+        "slow_seconds": 0.3
+      },
+      "trials": 3
+    },
+    "results": {
+      "datahound": {
+        "detail_pages_recovered": "60.0 / 60",
+        "recall": 1.0,
+        "robots_violations": 0.0,
+        "rate_limit_responses_429": 0.3,
+        "requests_sent": 76.3,
+        "seconds": 16.09
+      },
+      "naive": {
+        "detail_pages_recovered": "1.3 / 60",
+        "recall": 0.022,
+        "robots_violations": 1.3,
+        "rate_limit_responses_429": 24.7,
+        "requests_sent": 28.3,
+        "seconds": 0.57
+      },
+      "naive_with_3_retries": {
+        "detail_pages_recovered": "23.0 / 60",
+        "recall": 0.383,
+        "robots_violations": 7.3,
+        "rate_limit_responses_429": 191.0,
+        "requests_sent": 222.3,
+        "seconds": 8.22
+      }
+    }
+  },
+  "spikes": {
+    "setup": {
+      "trials": 50,
+      "companies_per_trial": 40,
+      "months": 36,
+      "injected_spikes_total": 2057,
+      "spike_size": "2x to 4x the expected month"
+    },
+    "results": {
+      "robust_median_mad": {
+        "precision": 0.848,
+        "recall": 0.983,
+        "f1": 0.909
+      },
+      "mean_std": {
+        "precision": 0.575,
+        "recall": 0.865,
+        "f1": 0.687
+      }
+    }
+  },
+  "critic": {
+    "setup": {
+      "fact_sets": 3,
+      "method": "replace one number in a correct summary with a wrong one (x0.6 to x2.0), one variant per number"
+    },
+    "results": {
+      "note": "misses are wrong figures that equal some other true figure",
+      "invented_numbers": 46,
+      "caught": 42,
+      "detection_rate": 0.913,
+      "clean_texts": 6,
+      "false_alarms": 0
+    }
+  },
+  "orchestrator": {
+    "setup": "full payments_radar pipeline against the local fake site, 36 months of synthetic complaints",
+    "results": {
+      "cold": {
+        "seconds": 4.77,
+        "status": "succeeded",
+        "tasks": {
+          "succeeded": 15
+        },
+        "http_requests_to_site": 131
+      },
+      "warm_cache": {
+        "seconds": 0.22,
+        "status": "succeeded",
+        "tasks": {
+          "cached": 13,
+          "succeeded": 2
+        },
+        "http_requests_to_site": 0
+      }
+    }
+  }
+}
