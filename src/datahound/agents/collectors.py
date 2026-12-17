@@ -44,7 +44,7 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "5"  # bump when behaviour changes: it invalidates cached results
+    version = "6"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)
@@ -102,31 +102,26 @@ class CFPBComplaintsCollector(Agent):
                 rows = list(page)
                 seen = {r["complaint_id"] for r in rows}
                 failures = 0
-                payload, page_no = first, 1
+                template = cfpb.break_point(first, 2)
+                template_row = page[used - 1] if template and len(page) >= used else None
                 while len(rows) < min(total, max_window):  # one day larger than a page
-                    page_no += 1
-                    cursor = cfpb.search_after(first, page_no) or cfpb.search_after(
-                        payload, page_no
-                    )
                     query = cfpb.complaints_query(product, lo, hi, len(rows), size)
-                    if cursor:
-                        query["search_after"] = cursor
+                    if template and template_row:
+                        query["search_after"] = cfpb.cursor_after(template, template_row, rows[-1])
                     res = await fetcher.get(api, query)
                     if not res.ok:
                         failures += 1
                         break
-                    payload = res.json()
                     fresh = [
                         r
-                        for r in cfpb.parse_complaints_page(payload)[0]
+                        for r in cfpb.parse_complaints_page(res.json())[0]
                         if r["complaint_id"] not in seen
                     ]
                     if not fresh:
                         ctx.log.warning(
-                            "%s: paging stalled (cursor %s, meta keys %s); kept %d of %d",
+                            "%s: paging stalled (cursor template %s); kept %d of %d",
                             lo,
-                            "yes" if cursor else "none",
-                            sorted((first.get("_meta") or {}).keys()),
+                            template,
                             len(rows),
                             total,
                         )

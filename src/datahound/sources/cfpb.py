@@ -50,21 +50,25 @@ def complaints_query(product: str, start: date, end: date, frm: int, size: int) 
     }
 
 
-def search_after(payload: dict[str, Any], page: int) -> str | None:
-    """Cursor for result page ``page`` (1-based), or None when the response gives none.
-
-    The live API ignores ``frm`` on its own; deep pages need ``search_after``, built
-    from the sort values of the last row before that page. The API lists them per page
-    in ``_meta.break_points``; failing that, the last hit's ``sort`` values serve.
-    """
+def break_point(payload: dict[str, Any], page: int) -> list[Any] | None:
+    """The API's own ``search_after`` values for result page ``page`` (1-based)."""
     points = (payload.get("_meta") or {}).get("break_points") or {}
     values = points.get(str(page))
-    if not values:
-        hits = (payload.get("hits") or {}).get("hits") or []
-        values = hits[-1].get("sort") if hits else None
-    if not values:
-        return None
-    return "_".join(str(v) for v in values)
+    return list(values) if values else None
+
+
+def cursor_after(template: list[Any], template_row: dict[str, Any], row: dict[str, Any]) -> str:
+    """A ``search_after`` cursor that resumes after ``row``.
+
+    The live API lists cursors for the first pages only (``_meta.break_points``), and it
+    ignores ``frm`` on its own, so deeper pages need cursors built here. ``template`` is a
+    cursor the API gave, pointing just after ``template_row``; every value in it that
+    equals that row's complaint id is swapped for ``row``'s, and the rest (the sort date,
+    the same for every row of a one-day window) is kept.
+    """
+    old = str(template_row.get("complaint_id"))
+    new = str(row.get("complaint_id"))
+    return "_".join(new if str(v) == old else str(v) for v in template)
 
 
 def parse_complaints_page(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
