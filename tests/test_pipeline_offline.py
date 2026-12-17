@@ -105,7 +105,7 @@ async def _collect(site, months=3):
     return await agent.run(ctx, Inputs({}))
 
 
-async def test_collector_exports_a_day_too_big_for_one_page(tmp_path):
+async def test_collector_pages_a_day_too_big_for_one_page_with_search_after(tmp_path):
     """A mass-complaint day (more rows than one page, offsets ignored) still comes back whole."""
     from datahound.bench.fakesite import FakeCFPB, synth_complaints
 
@@ -114,19 +114,18 @@ async def test_collector_exports_a_day_too_big_for_one_page(tmp_path):
         r["date_received"] = "2026-10-15T12:00:00-05:00"
     with FakeCFPB(rows, max_page_size=100) as site:
         out = await _collect(site)
-        assert site.counters["api_exports"] >= 1
     got = out.artifacts["complaints_raw"]
     assert len(got) == len(rows) == len({r["complaint_id"] for r in got})
     assert out.metrics["available"] == len(rows)
 
 
-async def test_collector_reports_the_gap_when_export_is_unavailable(tmp_path):
+async def test_collector_reports_the_gap_when_cursors_are_unavailable(tmp_path):
     from datahound.bench.fakesite import FakeCFPB, synth_complaints
 
     rows = synth_complaints(months=3, seed=5)
     for r in rows[:450]:
         r["date_received"] = "2026-10-15T12:00:00-05:00"
-    with FakeCFPB(rows, max_page_size=100, supports_export=False) as site:
+    with FakeCFPB(rows, max_page_size=100, supports_search_after=False) as site:
         out = await _collect(site)
     got = out.artifacts["complaints_raw"]
     busy = sum(r["date_received"].startswith("2026-10-15") for r in rows)

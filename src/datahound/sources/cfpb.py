@@ -50,24 +50,21 @@ def complaints_query(product: str, start: date, end: date, frm: int, size: int) 
     }
 
 
-def complaints_export_query(product: str, day: date) -> dict[str, Any]:
-    """One day's complaints as a bulk export: the API ignores ``frm``/``size`` here."""
-    q = complaints_query(product, day, day, 0, 0)
-    for k in ("frm", "size", "sort"):
-        q.pop(k)
-    q["format"] = "json"
-    return q
+def search_after(payload: dict[str, Any], page: int) -> str | None:
+    """Cursor for result page ``page`` (1-based), or None when the response gives none.
 
-
-def parse_complaints_export(payload: Any) -> list[dict[str, Any]]:
-    """Rows from an export response: a list of hits (``{"_source": ...}``) or flat rows."""
-    if isinstance(payload, dict):
-        payload = payload.get("hits", {}).get("hits", [])
-    rows = []
-    for item in payload if isinstance(payload, list) else []:
-        src = item.get("_source", item) if isinstance(item, dict) else {}
-        rows.append({k: src.get(k) for k in COMPLAINT_FIELDS})
-    return rows
+    The live API ignores ``frm`` on its own; deep pages need ``search_after``, built
+    from the sort values of the last row before that page. The API lists them per page
+    in ``_meta.break_points``; failing that, the last hit's ``sort`` values serve.
+    """
+    points = (payload.get("_meta") or {}).get("break_points") or {}
+    values = points.get(str(page))
+    if not values:
+        hits = (payload.get("hits") or {}).get("hits") or []
+        values = hits[-1].get("sort") if hits else None
+    if not values:
+        return None
+    return "_".join(str(v) for v in values)
 
 
 def parse_complaints_page(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:

@@ -16,7 +16,7 @@ import threading
 import time
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
@@ -188,7 +188,7 @@ class FakeCFPB:
     robots_txt: str = ROBOTS
     max_page_size: int = 10_000
     honor_offsets: bool = False  # the live API ignores ``frm``; so does this fake by default
-    supports_export: bool = True  # ``format=json`` returns every match, as the live API does
+    supports_search_after: bool = True  # deep pages via ``search_after``, as the live API
     counters: Counter[str] = field(default_factory=Counter)
 
     def __post_init__(self) -> None:
@@ -276,25 +276,36 @@ class FakeCFPB:
             return 200, {"Content-Type": "text/html"}, b"<html>trap</html>"
         return 404, {}, b"not found"
 
+    @staticmethod
+    def _sort_key(r: dict[str, Any]) -> tuple[int, int]:
+        when = datetime.fromisoformat(r["date_received"])
+        return int(when.timestamp() * 1000), int(r["complaint_id"])
+
     def _api(self, q: dict[str, list[str]]) -> tuple[int, dict[str, str], bytes]:
-        if "format" in q:
-            if not self.supports_export:
-                return 400, {}, b'{"error": "format not supported"}'
-            lo, hi = q.get("date_received_min", [""])[0], q.get("date_received_max", ["9999"])[0]
-            rows = [r for r in self._by_date if lo <= r["date_received"][:10] <= hi]
-            self.counters["api_exports"] += 1
-            export = json.dumps([{"_source": r} for r in rows]).encode()
-            return 200, {"Content-Type": "application/json"}, export
         size = int(q.get("size", ["25"])[0])
         if size > self.max_page_size:
             return 400, {}, b'{"error": "size too large"}'
         frm = int(q.get("frm", ["0"])[0]) if self.honor_offsets else 0
         lo, hi = q.get("date_received_min", [""])[0], q.get("date_received_max", ["9999"])[0]
-        rows = [r for r in self._by_date if lo <= r["date_received"][:10] <= hi]
-        hits = [{"_source": r} for r in rows[frm : frm + size]]
+        rows = sorted(
+            (r for r in self._by_date if lo <= r["date_received"][:10] <= hi),
+            key=self._sort_key,
+            reverse=True,
+        )
+        matched = len(rows)
+        after = q.get("search_after", [""])[0]
+        if after and self.supports_search_after:
+            ms, cid = (int(x) for x in after.split("_"))
+            rows = [r for r in rows if self._sort_key(r) < (ms, cid)]
+            frm = 0
+        hits = [{"_source": r, "sort": list(self._sort_key(r))} for r in rows[frm : frm + size]]
+        points = {}
+        if self.supports_search_after and not after:
+            for page in range(2, -(-matched // size) + 1):
+                points[str(page)] = list(self._sort_key(rows[(page - 1) * size - 1]))
         body = {
-            "hits": {"total": {"value": len(rows), "relation": "eq"}, "hits": hits},
-            "_meta": {"license": "CC0"},
+            "hits": {"total": {"value": matched, "relation": "eq"}, "hits": hits},
+            "_meta": {"license": "CC0", "break_points": points},
         }
         self.counters["api_pages"] += 1
         return 200, {"Content-Type": "application/json"}, json.dumps(body).encode()

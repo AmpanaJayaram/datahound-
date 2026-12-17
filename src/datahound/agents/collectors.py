@@ -44,7 +44,7 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "4"  # bump when behaviour changes: it invalidates cached results
+    version = "5"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)
@@ -60,23 +60,7 @@ class CFPBComplaintsCollector(Agent):
         )
         starts = month_starts(end, months)
 
-        # bulk exports of a busy day can run to tens of megabytes
-        export_cap = int(self.params.get("export_max_bytes", 256 * 1024 * 1024))
-        async with (
-            make_fetcher(ctx) as fetcher,
-            make_fetcher(ctx, max_bytes=export_cap) as exporter,
-        ):
-
-            async def export_day(day: date) -> list[dict[str, Any]]:
-                res = await exporter.get(api, cfpb.complaints_export_query(product, day))
-                if not res.ok:
-                    ctx.log.warning("%s: export failed: %s", day, res.error)
-                    return []
-                try:
-                    return cfpb.parse_complaints_export(res.json())
-                except ValueError as exc:
-                    ctx.log.warning("%s: export unreadable: %s", day, exc)
-                    return []
+        async with make_fetcher(ctx) as fetcher:
 
             async def window(lo: date, hi: date) -> tuple[list[dict[str, Any]], int, int]:
                 """All complaints received from ``lo`` to ``hi``, both inclusive.
@@ -85,9 +69,8 @@ class CFPBComplaintsCollector(Agent):
                 the reliable way to get everything is to make windows small enough to fit in
                 one page: a window holding more rows than one page is split by days and each
                 part fetched on its own. A single day that still overflows (a mass-complaint
-                event can bring 14,000 in a day) is fetched as a bulk export, which the API
-                serves in full; offsets are the last resort, abandoned as soon as a page
-                brings nothing new.
+                event can bring 14,000 in a day) is paged with ``search_after`` cursors,
+                and paging stops as soon as a page brings nothing new.
                 """
                 nonlocal size
                 used = size
@@ -98,7 +81,8 @@ class CFPBComplaintsCollector(Agent):
                 if not res.ok:
                     ctx.log.warning("window %s..%s failed: %s", lo, hi, res.error)
                     return [], 0, 1
-                page, total = cfpb.parse_complaints_page(res.json())
+                first = res.json()
+                page, total = cfpb.parse_complaints_page(first)
                 days = (hi - lo).days + 1
                 if total > len(page) and days > 1:
                     parts = min(days, math.ceil(total / (used * 0.8)))
@@ -118,12 +102,38 @@ class CFPBComplaintsCollector(Agent):
                 rows = list(page)
                 seen = {r["complaint_id"] for r in rows}
                 failures = 0
-                if total > len(rows):
-                    fresh = [r for r in await export_day(lo) if r["complaint_id"] not in seen]
+                payload, page_no = first, 1
+                while len(rows) < min(total, max_window):  # one day larger than a page
+                    page_no += 1
+                    cursor = cfpb.search_after(first, page_no) or cfpb.search_after(
+                        payload, page_no
+                    )
+                    query = cfpb.complaints_query(product, lo, hi, len(rows), size)
+                    if cursor:
+                        query["search_after"] = cursor
+                    res = await fetcher.get(api, query)
+                    if not res.ok:
+                        failures += 1
+                        break
+                    payload = res.json()
+                    fresh = [
+                        r
+                        for r in cfpb.parse_complaints_page(payload)[0]
+                        if r["complaint_id"] not in seen
+                    ]
+                    if not fresh:
+                        ctx.log.warning(
+                            "%s: paging stalled (cursor %s, meta keys %s); kept %d of %d",
+                            lo,
+                            "yes" if cursor else "none",
+                            sorted((first.get("_meta") or {}).keys()),
+                            len(rows),
+                            total,
+                        )
+                        break
                     seen.update(r["complaint_id"] for r in fresh)
                     rows.extend(fresh)
-                    if len(rows) >= total:
-                        return rows, total, failures
+                return rows, total, failures
                 while len(rows) < min(total, max_window):  # one day larger than a page
                     res = await fetcher.get(
                         api, cfpb.complaints_query(product, lo, hi, len(rows), size)
