@@ -1,0 +1,576 @@
+{
+  "companies": [
+    {
+      "company": "Block, Inc.",
+      "complaints": 12802,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": 55000000.0,
+          "date": "2025-01-16",
+          "redress_usd": 120000000.0,
+          "status": "Post Order/Post Judgment",
+          "title": "Block, Inc.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/block-inc/"
+        }
+      ],
+      "growth_pct": -25.3,
+      "last_6_months": 1190,
+      "prior_6_months": 1592,
+      "relief_rate": 0.0005,
+      "spike_months": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05"
+      ],
+      "timely_rate": 0.9835,
+      "top_issue": "Other transaction problem",
+      "total_penalties_usd": 55000000.0
+    },
+    {
+      "company": "Paypal Holdings, Inc",
+      "complaints": 7373,
+      "enforcement_actions": [],
+      "growth_pct": 5.2,
+      "last_6_months": 1537,
+      "prior_6_months": 1461,
+      "relief_rate": 0.1479,
+      "spike_months": [
+        "2026-01"
+      ],
+      "timely_rate": 0.9999,
+      "top_issue": "Unauthorized transactions or other transaction problem",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "Early Warning Services, LLC",
+      "complaints": 2884,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": null,
+          "date": "2024-12-20",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Early Warning Services, LLC; Bank of America, N.A.; JPMorgan Chase Bank, N.A.; Wells Fargo Bank, N.A",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na/"
+        }
+      ],
+      "growth_pct": -47.3,
+      "last_6_months": 59,
+      "prior_6_months": 112,
+      "relief_rate": 0.0,
+      "spike_months": [
+        "2024-06",
+        "2024-12",
+        "2025-01",
+        "2025-02"
+      ],
+      "timely_rate": 1.0,
+      "top_issue": "Other transaction problem",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "JPMORGAN CHASE & CO.",
+      "complaints": 2213,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": 4600000.0,
+          "date": "2017-08-02",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "JPMorgan Chase Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/jpmorgan-chase-bank-na/"
+        },
+        {
+          "civil_penalty_usd": null,
+          "date": "2015-01-22",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "JPMorgan Chase Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/genuine-title-jp-morgan/"
+        },
+        {
+          "civil_penalty_usd": null,
+          "date": "2015-01-22",
+          "redress_usd": null,
+          "status": "Post Order/Post Judgment",
+          "title": "Wells Fargo Bank, N.A., JPMorgan Chase Bank, N.A., Elaine Oliphant Cohen, and Todd Cohen",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/genuine-title/"
+        },
+        {
+          "civil_penalty_usd": null,
+          "date": "2013-09-09",
+          "redress_usd": 309000000.0,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "JPMorgan Chase Bank and Chase Bank USA",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/jpmorgan-chase-bank-usa/"
+        }
+      ],
+      "growth_pct": -31.3,
+      "last_6_months": 206,
+      "prior_6_months": 300,
+      "relief_rate": 0.0413,
+      "spike_months": [],
+      "timely_rate": 1.0,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 4600000.0
+    },
+    {
+      "company": "WELLS FARGO & COMPANY",
+      "complaints": 1784,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": 3700000000.0,
+          "date": "2022-12-20",
+          "redress_usd": 2000000000.0,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Wells Fargo Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2022/"
+        },
+        {
+          "civil_penalty_usd": 1000000000.0,
+          "date": "2018-04-20",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Wells Fargo Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2018/"
+        },
+        {
+          "civil_penalty_usd": 100000000.0,
+          "date": "2016-09-08",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Wells Fargo Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-2016/"
+        },
+        {
+          "civil_penalty_usd": 3600000.0,
+          "date": "2016-08-22",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Wells Fargo Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2016/"
+        },
+        {
+          "civil_penalty_usd": null,
+          "date": "2015-01-22",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Wells Fargo Bank, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/genuine-title-wells-fargo/"
+        }
+      ],
+      "growth_pct": -17.3,
+      "last_6_months": 210,
+      "prior_6_months": 254,
+      "relief_rate": 0.0613,
+      "spike_months": [],
+      "timely_rate": 1.0,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 4803600000.0
+    },
+    {
+      "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+      "complaints": 1669,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": 12000000.0,
+          "date": "2023-11-28",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Bank of America, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/bank-of-america-na-hmda-data-2023/"
+        },
+        {
+          "civil_penalty_usd": 60000000.0,
+          "date": "2023-07-11",
+          "redress_usd": 80400000.0,
+          "status": "Post Order/Post Judgment",
+          "title": "Bank of America, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/bank-of-america-n-a-fees/"
+        },
+        {
+          "civil_penalty_usd": 30000000.0,
+          "date": "2023-07-11",
+          "redress_usd": null,
+          "status": "Post Order/Post Judgment",
+          "title": "Bank of America, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/bank-of-america-n-a-sales-practices-credit-card-rewards/"
+        },
+        {
+          "civil_penalty_usd": 100000000.0,
+          "date": "2022-07-14",
+          "redress_usd": null,
+          "status": "Post Order/Post Judgment",
+          "title": "Bank of America, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/bank-of-america-na-2/"
+        },
+        {
+          "civil_penalty_usd": 10000000.0,
+          "date": "2022-05-04",
+          "redress_usd": 592000.0,
+          "status": "Post Order/Post Judgment",
+          "title": "Bank of America, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/bank-of-america-na/"
+        },
+        {
+          "civil_penalty_usd": 3000000.0,
+          "date": "2016-06-29",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "United States of America and Consumer Financial Protection Bureau v. BancorpSouth Bank",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/united-states-america-and-consumer-financial-protection-bureau-v-bancorpsouth-bank/"
+        },
+        {
+          "civil_penalty_usd": 20000000.0,
+          "date": "2014-04-09",
+          "redress_usd": 727000000.0,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Bank of America, N.A. and FIA Card Services, N.A.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/bank-america-fia-card-services/"
+        }
+      ],
+      "growth_pct": -20.1,
+      "last_6_months": 191,
+      "prior_6_months": 239,
+      "relief_rate": 0.2215,
+      "spike_months": [],
+      "timely_rate": 0.9958,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 235000000.0
+    },
+    {
+      "company": "Coinbase, Inc.",
+      "complaints": 1427,
+      "enforcement_actions": [],
+      "growth_pct": -30.8,
+      "last_6_months": 90,
+      "prior_6_months": 130,
+      "relief_rate": 0.2255,
+      "spike_months": [
+        "2024-11"
+      ],
+      "timely_rate": 0.9951,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "Chime Financial Inc",
+      "complaints": 1260,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": 3250000.0,
+          "date": "2024-05-07",
+          "redress_usd": 1300000.0,
+          "status": "Post Order/Post Judgment",
+          "title": "Chime Financial, Inc.",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/chime-financial-inc/"
+        }
+      ],
+      "growth_pct": -17.0,
+      "last_6_months": 224,
+      "prior_6_months": 270,
+      "relief_rate": 0.0399,
+      "spike_months": [
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11"
+      ],
+      "timely_rate": 1.0,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 3250000.0
+    },
+    {
+      "company": "ROBINHOOD MARKETS INC.",
+      "complaints": 887,
+      "enforcement_actions": [],
+      "growth_pct": -42.2,
+      "last_6_months": 63,
+      "prior_6_months": 109,
+      "relief_rate": 0.0,
+      "spike_months": [
+        "2024-11",
+        "2024-12",
+        "2025-01"
+      ],
+      "timely_rate": 0.8906,
+      "top_issue": "Other transaction problem",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "WESTERN UNION COMPANY, THE",
+      "complaints": 556,
+      "enforcement_actions": [],
+      "growth_pct": 3.5,
+      "last_6_months": 89,
+      "prior_6_months": 86,
+      "relief_rate": 0.0126,
+      "spike_months": [],
+      "timely_rate": 1.0,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "CITIBANK, N.A.",
+      "complaints": 529,
+      "enforcement_actions": [],
+      "growth_pct": -37.3,
+      "last_6_months": 47,
+      "prior_6_months": 75,
+      "relief_rate": 0.12,
+      "spike_months": [],
+      "timely_rate": 0.9981,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "TransferWise Ltd",
+      "complaints": 519,
+      "enforcement_actions": [],
+      "growth_pct": -15.2,
+      "last_6_months": 67,
+      "prior_6_months": 79,
+      "relief_rate": 0.1137,
+      "spike_months": [],
+      "timely_rate": 0.9595,
+      "top_issue": "Other transaction problem",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "CAPITAL ONE FINANCIAL CORPORATION",
+      "complaints": 369,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": null,
+          "date": "2025-01-14",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Capital One, National Association, and Capital One Financial Corporation",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/capital-one-national-association-and-capital-one-financial-corporation/"
+        }
+      ],
+      "growth_pct": 23.5,
+      "last_6_months": 63,
+      "prior_6_months": 51,
+      "relief_rate": 0.0438,
+      "spike_months": [],
+      "timely_rate": 1.0,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "Foris DAX, Inc.",
+      "complaints": 320,
+      "enforcement_actions": [],
+      "growth_pct": 28.6,
+      "last_6_months": 27,
+      "prior_6_months": 21,
+      "relief_rate": 0.0,
+      "spike_months": [],
+      "timely_rate": 0.9906,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 0
+    },
+    {
+      "company": "NAVY FEDERAL CREDIT UNION",
+      "complaints": 318,
+      "enforcement_actions": [
+        {
+          "civil_penalty_usd": null,
+          "date": "2024-11-07",
+          "redress_usd": null,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Navy Federal Credit Union",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/"
+        },
+        {
+          "civil_penalty_usd": 28500000.0,
+          "date": "2016-10-11",
+          "redress_usd": 23000000.0,
+          "status": "Expired/Terminated/Dismissed",
+          "title": "Navy Federal Credit Union",
+          "url": "https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union/"
+        }
+      ],
+      "growth_pct": -2.4,
+      "last_6_months": 40,
+      "prior_6_months": 41,
+      "relief_rate": 0.0891,
+      "spike_months": [],
+      "timely_rate": 1.0,
+      "top_issue": "Fraud or scam",
+      "total_penalties_usd": 28500000.0
+    }
+  ],
+  "complaints": {
+    "available_in_api": 179837,
+    "last_12_months": 11089,
+    "peak_month": "2025-01",
+    "peak_month_count": 7125,
+    "prior_12_months": 18357,
+    "top5_company_share": 0.6377,
+    "total": 42425,
+    "yoy_change_pct": -39.6
+  },
+  "data_quality": {
+    "duplicates_removed": 133021,
+    "input_rows": 175446,
+    "invalid_rate": 0.0,
+    "quarantined": 0,
+    "valid_rows": 42425
+  },
+  "enforcement": {
+    "actions_indexed": 386,
+    "companies_linked": 15,
+    "linked_penalties_usd": 5467200000.0
+  },
+  "relief_model": {
+    "base_rate": 0.0883,
+    "baseline_company_prior_pr_auc": 0.195,
+    "baseline_company_prior_roc_auc": 0.7924,
+    "pr_auc": 0.2593,
+    "roc_auc": 0.8398,
+    "status": "ok",
+    "test_months": "2026-05 to 2026-12",
+    "test_rows": 6513,
+    "top_decile_lift": 3.55,
+    "top_decile_relief_rate": 0.3134,
+    "top_negative_features": [
+      "company = top_Early Warning Services, LLC",
+      "company = top_Block, Inc.",
+      "company = top_ROBINHOOD MARKETS INC.",
+      "company = top_Remitly, Inc.",
+      "issue = Managing, opening, or closing your mobile wallet account"
+    ],
+    "top_positive_features": [
+      "company = top_TapTap Send Inc.",
+      "company = top_MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC",
+      "company = top_Coinbase, Inc.",
+      "company = top_AMERICAN EXPRESS COMPANY",
+      "company = top_ALLY FINANCIAL INC.",
+      "company = top_Chime Inc.",
+      "company = top_WorldRemit Corp.",
+      "company = top_BANK OF AMERICA, NATIONAL ASSOCIATION"
+    ],
+    "train_months": "2023-12 to 2026-04",
+    "train_rows": 35313
+  },
+  "spikes": {
+    "companies": 8,
+    "count": 20,
+    "list": [
+      {
+        "baseline_median": 113.5,
+        "count": 4776,
+        "entity": "Block, Inc.",
+        "month": "2025-01",
+        "ratio": 42.08,
+        "robust_z": 786.21,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.861
+      },
+      {
+        "baseline_median": 25.0,
+        "count": 1647,
+        "entity": "Early Warning Services, LLC",
+        "month": "2025-01",
+        "ratio": 65.88,
+        "robust_z": 198.92,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.855
+      },
+      {
+        "baseline_median": 114.5,
+        "count": 548,
+        "entity": "Block, Inc.",
+        "month": "2025-02",
+        "ratio": 4.79,
+        "robust_z": 64.98,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.553
+      },
+      {
+        "baseline_median": 114.5,
+        "count": 437,
+        "entity": "Block, Inc.",
+        "month": "2025-03",
+        "ratio": 3.82,
+        "robust_z": 31.08,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.373
+      },
+      {
+        "baseline_median": 28.0,
+        "count": 331,
+        "entity": "Early Warning Services, LLC",
+        "month": "2025-02",
+        "ratio": 11.82,
+        "robust_z": 29.2,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.864
+      },
+      {
+        "baseline_median": 116.0,
+        "count": 393,
+        "entity": "Block, Inc.",
+        "month": "2025-04",
+        "ratio": 3.39,
+        "robust_z": 18.68,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.511
+      },
+      {
+        "baseline_median": 20.5,
+        "count": 80,
+        "entity": "ROBINHOOD MARKETS INC.",
+        "month": "2024-12",
+        "ratio": 3.9,
+        "robust_z": 13.38,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.263
+      },
+      {
+        "baseline_median": 22.5,
+        "count": 71,
+        "entity": "Chime Financial Inc",
+        "month": "2025-10",
+        "ratio": 3.16,
+        "robust_z": 10.9,
+        "top_issue": "Fraud or scam",
+        "top_issue_share": 0.352
+      },
+      {
+        "baseline_median": 23.5,
+        "count": 72,
+        "entity": "Chime Financial Inc",
+        "month": "2025-11",
+        "ratio": 3.06,
+        "robust_z": 10.9,
+        "top_issue": "Fraud or scam",
+        "top_issue_share": 0.556
+      },
+      {
+        "baseline_median": 129.0,
+        "count": 425,
+        "entity": "Block, Inc.",
+        "month": "2025-05",
+        "ratio": 3.29,
+        "robust_z": 9.74,
+        "top_issue": "Other transaction problem",
+        "top_issue_share": 0.553
+      }
+    ]
+  },
+  "top_company": {
+    "complaints": 12802,
+    "name": "Block, Inc.",
+    "share": 0.3018
+  },
+  "window": {
+    "first_month": "2023-12",
+    "last_month": "2026-12",
+    "months": 37
+  }
+}
