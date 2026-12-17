@@ -1,0 +1,53 @@
+# Runs the payments radar on live CFPB data every Monday, and on demand.
+# The published report is committed to reports/latest so the README always shows
+# the numbers from the newest real run.
+name: Payments radar (live data)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * 1"  # Mondays 13:17 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Restore HTTP and task caches
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: datahound-${{ github.run_id }}
+          restore-keys: datahound-
+      - name: Run the pipeline
+        env:
+          DATAHOUND_LLM: none  # template summary; set a provider + secret to use an LLM
+        run: datahound -v run pipelines/payments_radar.yaml --publish reports/latest
+      - name: Upload the full run (artifacts, manifest, events)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-run
+          path: runs/
+          retention-days: 14
+      - name: Commit the report
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/latest
+          git diff --cached --quiet || git commit -m "Update payments radar report [skip ci]"
+          git push
