@@ -50,6 +50,26 @@ def complaints_query(product: str, start: date, end: date, frm: int, size: int) 
     }
 
 
+def complaints_export_query(product: str, day: date) -> dict[str, Any]:
+    """One day's complaints as a bulk export: the API ignores ``frm``/``size`` here."""
+    q = complaints_query(product, day, day, 0, 0)
+    for k in ("frm", "size", "sort"):
+        q.pop(k)
+    q["format"] = "json"
+    return q
+
+
+def parse_complaints_export(payload: Any) -> list[dict[str, Any]]:
+    """Rows from an export response: a list of hits (``{"_source": ...}``) or flat rows."""
+    if isinstance(payload, dict):
+        payload = payload.get("hits", {}).get("hits", [])
+    rows = []
+    for item in payload if isinstance(payload, list) else []:
+        src = item.get("_source", item) if isinstance(item, dict) else {}
+        rows.append({k: src.get(k) for k in COMPLAINT_FIELDS})
+    return rows
+
+
 def parse_complaints_page(payload: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
     """Return (records, total_matching) from one API response."""
     hits = payload.get("hits", {})

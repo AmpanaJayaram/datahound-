@@ -188,6 +188,7 @@ class FakeCFPB:
     robots_txt: str = ROBOTS
     max_page_size: int = 10_000
     honor_offsets: bool = False  # the live API ignores ``frm``; so does this fake by default
+    supports_export: bool = True  # ``format=json`` returns every match, as the live API does
     counters: Counter[str] = field(default_factory=Counter)
 
     def __post_init__(self) -> None:
@@ -276,6 +277,14 @@ class FakeCFPB:
         return 404, {}, b"not found"
 
     def _api(self, q: dict[str, list[str]]) -> tuple[int, dict[str, str], bytes]:
+        if "format" in q:
+            if not self.supports_export:
+                return 400, {}, b'{"error": "format not supported"}'
+            lo, hi = q.get("date_received_min", [""])[0], q.get("date_received_max", ["9999"])[0]
+            rows = [r for r in self._by_date if lo <= r["date_received"][:10] <= hi]
+            self.counters["api_exports"] += 1
+            export = json.dumps([{"_source": r} for r in rows]).encode()
+            return 200, {"Content-Type": "application/json"}, export
         size = int(q.get("size", ["25"])[0])
         if size > self.max_page_size:
             return 400, {}, b'{"error": "size too large"}'

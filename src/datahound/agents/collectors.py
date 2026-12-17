@@ -44,7 +44,7 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "3"  # bump when behaviour changes: it invalidates cached results
+    version = "4"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)
@@ -60,7 +60,23 @@ class CFPBComplaintsCollector(Agent):
         )
         starts = month_starts(end, months)
 
-        async with make_fetcher(ctx) as fetcher:
+        # bulk exports of a busy day can run to tens of megabytes
+        export_cap = int(self.params.get("export_max_bytes", 256 * 1024 * 1024))
+        async with (
+            make_fetcher(ctx) as fetcher,
+            make_fetcher(ctx, max_bytes=export_cap) as exporter,
+        ):
+
+            async def export_day(day: date) -> list[dict[str, Any]]:
+                res = await exporter.get(api, cfpb.complaints_export_query(product, day))
+                if not res.ok:
+                    ctx.log.warning("%s: export failed: %s", day, res.error)
+                    return []
+                try:
+                    return cfpb.parse_complaints_export(res.json())
+                except ValueError as exc:
+                    ctx.log.warning("%s: export unreadable: %s", day, exc)
+                    return []
 
             async def window(lo: date, hi: date) -> tuple[list[dict[str, Any]], int, int]:
                 """All complaints received from ``lo`` to ``hi``, both inclusive.
@@ -68,8 +84,10 @@ class CFPBComplaintsCollector(Agent):
                 The live API ignores the ``frm`` offset (every page comes back the same), so
                 the reliable way to get everything is to make windows small enough to fit in
                 one page: a window holding more rows than one page is split by days and each
-                part fetched on its own. Offsets are still tried for a single day that
-                overflows, and abandoned as soon as a page brings nothing new.
+                part fetched on its own. A single day that still overflows (a mass-complaint
+                event can bring 14,000 in a day) is fetched as a bulk export, which the API
+                serves in full; offsets are the last resort, abandoned as soon as a page
+                brings nothing new.
                 """
                 nonlocal size
                 used = size
@@ -100,6 +118,12 @@ class CFPBComplaintsCollector(Agent):
                 rows = list(page)
                 seen = {r["complaint_id"] for r in rows}
                 failures = 0
+                if total > len(rows):
+                    fresh = [r for r in await export_day(lo) if r["complaint_id"] not in seen]
+                    seen.update(r["complaint_id"] for r in fresh)
+                    rows.extend(fresh)
+                    if len(rows) >= total:
+                        return rows, total, failures
                 while len(rows) < min(total, max_window):  # one day larger than a page
                     res = await fetcher.get(
                         api, cfpb.complaints_query(product, lo, hi, len(rows), size)
