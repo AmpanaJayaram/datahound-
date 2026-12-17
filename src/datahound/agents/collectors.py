@@ -44,7 +44,7 @@ class CFPBComplaintsCollector(Agent):
     """
 
     name = "cfpb_complaints"
-    version = "8"  # bump when behaviour changes: it invalidates cached results
+    version = "9"  # bump when behaviour changes: it invalidates cached results
 
     async def run(self, ctx: AgentContext, inputs: Inputs) -> AgentOutput:
         product = self.params.get("product", cfpb.PAYMENTS_PRODUCT)
@@ -102,55 +102,31 @@ class CFPBComplaintsCollector(Agent):
                 rows = list(page)
                 seen = {r["complaint_id"] for r in rows}
                 failures = 0
-                payload = first
-                while len(rows) < min(total, max_window):  # one day larger than a page
-                    query = cfpb.complaints_query(product, lo, hi, len(rows), size)
-                    cursor = cfpb.next_cursor(payload)
-                    if cursor:
-                        query["search_after"] = cursor
-                    res = await fetcher.get(api, query)
-                    if not res.ok:
-                        failures += 1
-                        break
-                    payload = res.json()
-                    fresh = [
-                        r
-                        for r in cfpb.parse_complaints_page(payload)[0]
-                        if r["complaint_id"] not in seen
-                    ]
-                    if not fresh:
-                        ctx.log.warning(
-                            "%s: paging stalled (cursor %s); kept %d of %d",
-                            lo,
-                            cursor,
-                            len(rows),
-                            total,
-                        )
-                        break
-                    seen.update(r["complaint_id"] for r in fresh)
-                    rows.extend(fresh)
-                if len(rows) != total:
-                    ctx.log.warning("%s..%s: kept %d of %d", lo, hi, len(rows), total)
-                return rows, total, failures
-                while len(rows) < min(total, max_window):  # one day larger than a page
-                    res = await fetcher.get(
-                        api, cfpb.complaints_query(product, lo, hi, len(rows), size)
-                    )
-                    if not res.ok:
-                        failures += 1
-                        break
-                    fresh = [
-                        r
-                        for r in cfpb.parse_complaints_page(res.json())[0]
-                        if r["complaint_id"] not in seen
-                    ]
-                    if not fresh:
-                        ctx.log.warning(
-                            "%s: server ignores offsets; kept %d of %d", lo, len(rows), total
-                        )
-                        break
-                    seen.update(r["complaint_id"] for r in fresh)
-                    rows.extend(fresh)
+                # One day larger than a page: follow search_after cursors from the newest
+                # end; the search index stops serving past 10,000 rows, so a day larger than
+                # that is finished from the oldest end until the two halves meet.
+                for sort, payload, got in (
+                    ("created_date_desc", first, len(rows)),
+                    ("created_date_asc", None, 0),
+                ):
+                    while len(rows) < min(total, max_window):
+                        query = cfpb.complaints_query(product, lo, hi, got, size, sort=sort)
+                        cursor = cfpb.next_cursor(payload) if payload else None
+                        if cursor:
+                            query["search_after"] = cursor
+                        res = await fetcher.get(api, query)
+                        if not res.ok:
+                            if sort == "created_date_asc":
+                                failures += 1
+                            break
+                        payload = res.json()
+                        batch = cfpb.parse_complaints_page(payload)[0]
+                        got += len(batch)
+                        fresh = [r for r in batch if r["complaint_id"] not in seen]
+                        if not fresh:
+                            break
+                        seen.update(r["complaint_id"] for r in fresh)
+                        rows.extend(fresh)
                 if len(rows) != total:
                     ctx.log.warning("%s..%s: kept %d of %d", lo, hi, len(rows), total)
                 return rows, total, failures

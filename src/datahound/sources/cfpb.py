@@ -38,7 +38,9 @@ COMPLAINT_FIELDS = (
 )
 
 
-def complaints_query(product: str, start: date, end: date, frm: int, size: int) -> dict[str, Any]:
+def complaints_query(
+    product: str, start: date, end: date, frm: int, size: int, sort: str = "created_date_desc"
+) -> dict[str, Any]:
     return {
         "product": product,
         "date_received_min": start.isoformat(),
@@ -46,7 +48,7 @@ def complaints_query(product: str, start: date, end: date, frm: int, size: int) 
         "frm": frm,
         "size": size,
         "no_aggs": "true",
-        "sort": "created_date_desc",
+        "sort": sort,
     }
 
 

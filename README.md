@@ -133,7 +133,7 @@ data every Monday and commits the result to [`reports/latest/`](reports/latest/)
 ```bash
 git clone https://github.com/AmpanaJayaram/datahound-.git && cd datahound-
 pip install -e ".[dev]"
-make test      # 39 tests, offline, about 20 seconds
+make test      # 40 tests, offline, about 20 seconds
 make bench     # the benchmarks above
 make run       # live CFPB data -> reports/latest/
 ```

@@ -189,6 +189,7 @@ class FakeCFPB:
     max_page_size: int = 10_000
     honor_offsets: bool = False  # the live API ignores ``frm``; so does this fake by default
     supports_search_after: bool = True  # deep pages via ``search_after``, as the live API
+    max_result_window: int = 10_000  # the search index serves no row past this depth
     counters: Counter[str] = field(default_factory=Counter)
 
     def __post_init__(self) -> None:
@@ -285,18 +286,22 @@ class FakeCFPB:
         size = int(q.get("size", ["25"])[0])
         if size > self.max_page_size:
             return 400, {}, b'{"error": "size too large"}'
-        frm = int(q.get("frm", ["0"])[0]) if self.honor_offsets else 0
+        asked = int(q.get("frm", ["0"])[0])
+        if asked + size > self.max_result_window:
+            return 400, {}, b'{"error": "Result window is too large"}'
+        frm = asked if self.honor_offsets else 0
         lo, hi = q.get("date_received_min", [""])[0], q.get("date_received_max", ["9999"])[0]
+        desc = q.get("sort", ["created_date_desc"])[0] != "created_date_asc"
         rows = sorted(
             (r for r in self._by_date if lo <= r["date_received"][:10] <= hi),
             key=self._sort_key,
-            reverse=True,
+            reverse=desc,
         )
         matched = len(rows)
         after = q.get("search_after", [""])[0]
         if after and self.supports_search_after:
             ms, cid = (int(x) for x in after.split("_"))
-            rows = [r for r in rows if self._sort_key(r) < (ms, cid)]
+            rows = [r for r in rows if (self._sort_key(r) < (ms, cid)) == desc]
             frm = 0
         hits = [{"_source": r, "sort": list(self._sort_key(r))} for r in rows[frm : frm + size]]
         body = {

@@ -129,5 +129,18 @@ async def test_collector_reports_the_gap_when_cursors_are_unavailable(tmp_path):
         out = await _collect(site)
     got = out.artifacts["complaints_raw"]
     busy = sum(r["date_received"].startswith("2026-10-15") for r in rows)
-    assert len(got) == len(rows) - (busy - 100)  # one page of that day: the gap shows
+    assert len(got) == len(rows) - (busy - 200)  # a page from each end: the gap shows
     assert out.metrics["available"] == len(rows)
+
+
+async def test_collector_finishes_a_day_deeper_than_the_result_window(tmp_path):
+    """Past the index's result window, the rest of the day comes from the other end."""
+    from datahound.bench.fakesite import FakeCFPB, synth_complaints
+
+    rows = synth_complaints(months=3, seed=5)
+    for r in rows[:900]:
+        r["date_received"] = "2026-10-15T12:00:00-05:00"
+    with FakeCFPB(rows, max_page_size=100, max_result_window=500) as site:
+        out = await _collect(site)
+    got = out.artifacts["complaints_raw"]
+    assert len(got) == len(rows) == len({r["complaint_id"] for r in got})
