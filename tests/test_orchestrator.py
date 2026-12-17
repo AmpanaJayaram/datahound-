@@ -1,5 +1,5 @@
 import asyncio
-import time
+import json
 from typing import ClassVar
 
 import pytest
@@ -85,10 +85,15 @@ def test_validation_catches_cycles_and_unknowns():
 
 async def test_parallel_execution(tmp_path):
     p = Pipeline("p", [TaskSpec(f"t{i}", "emit", {"sleep": 0.3}, cache=False) for i in range(4)])
-    t0 = time.perf_counter()
     m = await orch(tmp_path, max_parallel=4).run(p)
     assert m["status"] == "succeeded"
-    assert time.perf_counter() - t0 < 0.9  # 4 x 0.3s ran together
+    # all four started before any finished: they ran together (timing-free, so CI-safe)
+    events = [
+        json.loads(line)
+        for line in (tmp_path / "runs" / m["run_id"] / "events.jsonl").read_text().splitlines()
+    ]
+    kinds = [e["event"] for e in events if e["event"] in ("task_started", "task_succeeded")]
+    assert kinds[:4] == ["task_started"] * 4
 
 
 async def test_dynamic_fanout_dependents_see_whole_family(tmp_path):
