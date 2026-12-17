@@ -1,12 +1,12 @@
 {
   "pipeline": "payments_radar",
-  "run_id": "20261217T172015Z-5af0f7",
+  "run_id": "20261217T172959Z-8a20b0",
   "status": "succeeded",
-  "started_at": "2026-12-17T17:20:15.870633+00:00",
-  "seconds": 269.327,
+  "started_at": "2026-12-17T17:29:59.214267+00:00",
+  "seconds": 11.123,
   "counts": {
-    "cached": 7,
-    "succeeded": 8
+    "cached": 12,
+    "succeeded": 3
   },
   "tasks": {
     "collect_complaints": {
@@ -15,8 +15,8 @@
       "attempts": 1,
       "parent": null,
       "needs": [],
-      "fingerprint": "11582a3d921f246cddf9",
-      "seconds": 259.811,
+      "fingerprint": "edd5206514149e71be69",
+      "seconds": 10.063,
       "error": null,
       "metrics": {
         "records": 104609,
@@ -26,10 +26,8 @@
         "available": 140402,
         "failed_pages": 0,
         "http": {
-          "cache_fresh_hits": 1,
-          "robots_parsed": 1,
-          "requests": 216,
-          "ok": 216
+          "cache_fresh_hits": 217,
+          "robots_parsed": 1
         }
       },
       "inputs": {},
@@ -77,14 +75,14 @@
     },
     "validate": {
       "agent": "validator",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "collect_complaints"
       ],
       "fingerprint": "a0458a7684ec2f30eaa6",
-      "seconds": 1.924,
+      "seconds": 0.015,
       "error": null,
       "metrics": {
         "input_rows": 104609,
@@ -118,15 +116,15 @@
     },
     "scout": {
       "agent": "enforcement_scout",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate",
         "crawl_enforcement"
       ],
       "fingerprint": "13852e7e728cf7cf34c0",
-      "seconds": 0.543,
+      "seconds": 0.001,
       "error": null,
       "metrics": {
         "actions_considered": 386,
@@ -150,14 +148,14 @@
     },
     "spikes": {
       "agent": "spike_detector",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate"
       ],
       "fingerprint": "ac9e69dc6f138ad823dd",
-      "seconds": 1.139,
+      "seconds": 0.001,
       "error": null,
       "metrics": {
         "companies_scanned": 37,
@@ -185,14 +183,14 @@
     },
     "relief": {
       "agent": "relief_model",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate"
       ],
       "fingerprint": "ef65acd2102f8959ffaf",
-      "seconds": 2.04,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "status": "ok",
@@ -223,8 +221,8 @@
     },
     "link": {
       "agent": "enforcement_linker",
-      "status": "succeeded",
-      "attempts": 1,
+      "status": "cached",
+      "attempts": 0,
       "parent": null,
       "needs": [
         "validate",
@@ -232,7 +230,7 @@
         "scout"
       ],
       "fingerprint": "a9753d8735a93819d509",
-      "seconds": 1.056,
+      "seconds": 0.0,
       "error": null,
       "metrics": {
         "companies": 698,
@@ -280,7 +278,7 @@
         "link"
       ],
       "fingerprint": "4620833202ae3a9fb25f",
-      "seconds": 2.729,
+      "seconds": 0.988,
       "error": null,
       "metrics": {
         "summary_writer": "template",
@@ -332,7 +330,7 @@
         "report"
       ],
       "fingerprint": "b7b5c938bc16e130469e",
-      "seconds": 0.004,
+      "seconds": 0.007,
       "error": null,
       "metrics": {
         "numbers_checked": 126,
