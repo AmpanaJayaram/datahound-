@@ -1,12 +1,12 @@
 {
   "pipeline": "payments_radar",
-  "run_id": "20261217T174042Z-bdd7ab",
+  "run_id": "20261217T174310Z-0f3499",
   "status": "succeeded",
-  "started_at": "2026-12-17T17:40:42.462096+00:00",
-  "seconds": 5.114,
+  "started_at": "2026-12-17T17:43:10.102509+00:00",
+  "seconds": 25.139,
   "counts": {
-    "cached": 12,
-    "succeeded": 3
+    "cached": 7,
+    "succeeded": 8
   },
   "tasks": {
     "collect_complaints": {
@@ -15,33 +15,34 @@
       "attempts": 1,
       "parent": null,
       "needs": [],
-      "fingerprint": "62186c85ea0e90c71f19",
-      "seconds": 2.69,
+      "fingerprint": "875cd8384c11133ba000",
+      "seconds": 12.203,
       "error": null,
       "metrics": {
-        "records": 136912,
+        "records": 140402,
         "months": 36,
         "first_month": "2023-12",
         "last_month": "2026-11",
         "available": 140402,
-        "failed_pages": 1,
+        "failed_pages": 0,
         "http": {
           "cache_fresh_hits": 245,
           "robots_parsed": 1,
-          "requests": 1,
-          "status_400": 1
+          "requests": 5,
+          "status_400": 1,
+          "ok": 4
         }
       },
       "inputs": {},
       "artifacts": {
         "complaints_raw": {
           "path": "artifacts/collect_complaints/complaints_raw.jsonl",
-          "sha256": "4e3e8dfb189a8b27764b55baead077cb502898c1c4eaacea1d5cd474d9f8ddea",
-          "rows": 136912
+          "sha256": "5712fa96a595daae6f8a647a29238be888cfa76262a9da715d73995c44f09368",
+          "rows": 140402
         },
         "collection_coverage": {
           "path": "artifacts/collect_complaints/collection_coverage.jsonl",
-          "sha256": "481130788be7334f3171a604e91bb17a5d5ffdc17b26697aa1856b8b83499ad6",
+          "sha256": "3e73496040ed32435bed6f8c9d7ee22cd40d7539cbe8267621eb3395c9d7fd0c",
           "rows": 36
         }
       }
@@ -77,32 +78,32 @@
     },
     "validate": {
       "agent": "validator",
-      "status": "cached",
-      "attempts": 0,
+      "status": "succeeded",
+      "attempts": 1,
       "parent": null,
       "needs": [
         "collect_complaints"
       ],
-      "fingerprint": "0fccf9c1cfb3c635161a",
-      "seconds": 0.018,
+      "fingerprint": "944b719c955f0451bfd1",
+      "seconds": 3.228,
       "error": null,
       "metrics": {
-        "input_rows": 136912,
-        "valid_rows": 136912,
+        "input_rows": 140402,
+        "valid_rows": 140402,
         "quarantined": 0,
         "duplicates_removed": 0,
         "invalid_rate": 0.0,
         "gate": "passed"
       },
       "inputs": {
-        "collect_complaints.complaints_raw": "4e3e8dfb189a8b27764b55baead077cb502898c1c4eaacea1d5cd474d9f8ddea",
-        "collect_complaints.collection_coverage": "481130788be7334f3171a604e91bb17a5d5ffdc17b26697aa1856b8b83499ad6"
+        "collect_complaints.complaints_raw": "5712fa96a595daae6f8a647a29238be888cfa76262a9da715d73995c44f09368",
+        "collect_complaints.collection_coverage": "3e73496040ed32435bed6f8c9d7ee22cd40d7539cbe8267621eb3395c9d7fd0c"
       },
       "artifacts": {
         "complaints": {
           "path": "artifacts/validate/complaints.jsonl",
-          "sha256": "71b75ed866bbb2277462844201b115c70565db434a8235b3a3d0745b39f99573",
-          "rows": 136912
+          "sha256": "ae5cbbc346a1d41c5be57d06030296531a5cfd8d0caf46cbe3f6be35f3b576e8",
+          "rows": 140402
         },
         "quarantine": {
           "path": "artifacts/validate/quarantine.jsonl",
@@ -111,22 +112,22 @@
         },
         "quality_report": {
           "path": "artifacts/validate/quality_report.json",
-          "sha256": "252fb99981f68010b15e15601e6f4eaa162bdc68e269e8ed9afa7b7569f7eda8",
+          "sha256": "d0f85fef66424d445a55bc78d050629938c3acf476f3c08a15625b56277f2a37",
           "rows": null
         }
       }
     },
     "scout": {
       "agent": "enforcement_scout",
-      "status": "cached",
-      "attempts": 0,
+      "status": "succeeded",
+      "attempts": 1,
       "parent": null,
       "needs": [
         "validate",
         "crawl_enforcement"
       ],
-      "fingerprint": "17fe5ca1a4beb056651c",
-      "seconds": 0.0,
+      "fingerprint": "9b944cda978f42ed3710",
+      "seconds": 0.89,
       "error": null,
       "metrics": {
         "actions_considered": 386,
@@ -135,9 +136,9 @@
         "spawned_tasks": 6
       },
       "inputs": {
-        "validate.complaints": "71b75ed866bbb2277462844201b115c70565db434a8235b3a3d0745b39f99573",
+        "validate.complaints": "ae5cbbc346a1d41c5be57d06030296531a5cfd8d0caf46cbe3f6be35f3b576e8",
         "validate.quarantine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "validate.quality_report": "252fb99981f68010b15e15601e6f4eaa162bdc68e269e8ed9afa7b7569f7eda8",
+        "validate.quality_report": "d0f85fef66424d445a55bc78d050629938c3acf476f3c08a15625b56277f2a37",
         "crawl_enforcement.enforcement_actions": "ae8f7042fec7907c0b7ef5e087ace939f2ce4ef8508e91aced77e63179794c0c"
       },
       "artifacts": {
@@ -150,14 +151,14 @@
     },
     "spikes": {
       "agent": "spike_detector",
-      "status": "cached",
-      "attempts": 0,
+      "status": "succeeded",
+      "attempts": 1,
       "parent": null,
       "needs": [
         "validate"
       ],
-      "fingerprint": "bd303ef5fd55e8cc0e66",
-      "seconds": 0.0,
+      "fingerprint": "a55b472d5671b73bd483",
+      "seconds": 3.317,
       "error": null,
       "metrics": {
         "companies_scanned": 37,
@@ -166,73 +167,73 @@
         "companies_with_spikes": 26
       },
       "inputs": {
-        "validate.complaints": "71b75ed866bbb2277462844201b115c70565db434a8235b3a3d0745b39f99573",
+        "validate.complaints": "ae5cbbc346a1d41c5be57d06030296531a5cfd8d0caf46cbe3f6be35f3b576e8",
         "validate.quarantine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "validate.quality_report": "252fb99981f68010b15e15601e6f4eaa162bdc68e269e8ed9afa7b7569f7eda8"
+        "validate.quality_report": "d0f85fef66424d445a55bc78d050629938c3acf476f3c08a15625b56277f2a37"
       },
       "artifacts": {
         "spikes": {
           "path": "artifacts/spikes/spikes.jsonl",
-          "sha256": "f6dba95c538165cac5b6d6b35712b1f20af91f6db226faaf62748e6098d20113",
+          "sha256": "ad21cb0d75f392ff554931fe0f457ee5b827b2f5b91e6e4037caa840bfba5b97",
           "rows": 64
         },
         "monthly_totals": {
           "path": "artifacts/spikes/monthly_totals.jsonl",
-          "sha256": "a73ea554df462a35919c1c47ace5a53ce71ab120554d2faa6bc2b79062290ea1",
+          "sha256": "98ac57380ef1f006e9ddd0fd3db4082902348537894eceb5fd12d3c6e0195ca6",
           "rows": 36
         }
       }
     },
     "relief": {
       "agent": "relief_model",
-      "status": "cached",
-      "attempts": 0,
+      "status": "succeeded",
+      "attempts": 1,
       "parent": null,
       "needs": [
         "validate"
       ],
-      "fingerprint": "0c4b1388a4121d51d95b",
-      "seconds": 0.0,
+      "fingerprint": "92726067c3c0684fc426",
+      "seconds": 2.851,
       "error": null,
       "metrics": {
         "status": "ok",
-        "train_rows": 108749,
+        "train_rows": 112239,
         "test_rows": 26566,
         "train_months": "2023-12 to 2026-03",
         "test_months": "2026-04 to 2026-11",
         "base_rate": 0.0895,
-        "roc_auc": 0.8514,
-        "pr_auc": 0.2931,
+        "roc_auc": 0.8505,
+        "pr_auc": 0.2908,
         "baseline_company_prior_roc_auc": 0.7951,
         "baseline_company_prior_pr_auc": 0.2114,
-        "top_decile_relief_rate": 0.3471,
-        "top_decile_lift": 3.88
+        "top_decile_relief_rate": 0.3411,
+        "top_decile_lift": 3.81
       },
       "inputs": {
-        "validate.complaints": "71b75ed866bbb2277462844201b115c70565db434a8235b3a3d0745b39f99573",
+        "validate.complaints": "ae5cbbc346a1d41c5be57d06030296531a5cfd8d0caf46cbe3f6be35f3b576e8",
         "validate.quarantine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "validate.quality_report": "252fb99981f68010b15e15601e6f4eaa162bdc68e269e8ed9afa7b7569f7eda8"
+        "validate.quality_report": "d0f85fef66424d445a55bc78d050629938c3acf476f3c08a15625b56277f2a37"
       },
       "artifacts": {
         "relief_model": {
           "path": "artifacts/relief/relief_model.json",
-          "sha256": "796ddbb19f11c108ef239e1c5d7d372c1a37368fff17f90289e36c39e4d2a24a",
+          "sha256": "05e97d3e0a2178a1d700fdcf0a937e3e1822df5cef2c1a653c63b9dc770a58eb",
           "rows": null
         }
       }
     },
     "link": {
       "agent": "enforcement_linker",
-      "status": "cached",
-      "attempts": 0,
+      "status": "succeeded",
+      "attempts": 1,
       "parent": null,
       "needs": [
         "validate",
         "spikes",
         "scout"
       ],
-      "fingerprint": "abc8fd564f4fcbb57173",
-      "seconds": 0.0,
+      "fingerprint": "a93df11b51ffff51b7b2",
+      "seconds": 1.696,
       "error": null,
       "metrics": {
         "companies": 705,
@@ -240,11 +241,11 @@
         "top_with_enforcement": 8
       },
       "inputs": {
-        "validate.complaints": "71b75ed866bbb2277462844201b115c70565db434a8235b3a3d0745b39f99573",
+        "validate.complaints": "ae5cbbc346a1d41c5be57d06030296531a5cfd8d0caf46cbe3f6be35f3b576e8",
         "validate.quarantine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "validate.quality_report": "252fb99981f68010b15e15601e6f4eaa162bdc68e269e8ed9afa7b7569f7eda8",
-        "spikes.spikes": "f6dba95c538165cac5b6d6b35712b1f20af91f6db226faaf62748e6098d20113",
-        "spikes.monthly_totals": "a73ea554df462a35919c1c47ace5a53ce71ab120554d2faa6bc2b79062290ea1",
+        "validate.quality_report": "d0f85fef66424d445a55bc78d050629938c3acf476f3c08a15625b56277f2a37",
+        "spikes.spikes": "ad21cb0d75f392ff554931fe0f457ee5b827b2f5b91e6e4037caa840bfba5b97",
+        "spikes.monthly_totals": "98ac57380ef1f006e9ddd0fd3db4082902348537894eceb5fd12d3c6e0195ca6",
         "scout.scout_decisions": "8ce446d9ce8b2ba6eb73484012a499e802baa8cec1fe9238d1a8f592d77e7356",
         "scout.detail_00.enforcement_details": "07b114770170d3e783ce1e2c55676b78e79b19b334bbd6195e29a857952745f7",
         "scout.detail_01.enforcement_details": "257121a13c930096dde64d4949dd7472862bb55f21812869648e60684397ca08",
@@ -256,12 +257,12 @@
       "artifacts": {
         "company_profiles": {
           "path": "artifacts/link/company_profiles.jsonl",
-          "sha256": "31504256c511fcafa0f1e53fa8725d26fc0eb4b6521da6072fc947ba38bd8120",
+          "sha256": "78baf6e08a7bb9d133b041d6d63290aa6602a3f908d109f03a57f7e4f8df86ba",
           "rows": 15
         },
         "linked_companies": {
           "path": "artifacts/link/linked_companies.jsonl",
-          "sha256": "ff9f2a49feab179c750a164b5d5c0ce6fa02057e0c33b34a8bc335ee1c99ba26",
+          "sha256": "40cba933abf2b2ab982caae417b96bbea11a75aa5cf317a33fd4c5d4cdf5926f",
           "rows": 15
         }
       }
@@ -279,8 +280,8 @@
         "relief",
         "link"
       ],
-      "fingerprint": "acc579307ba8eb28bc8e",
-      "seconds": 2.356,
+      "fingerprint": "b8ebf95aafdaf0cabe67",
+      "seconds": 0.792,
       "error": null,
       "metrics": {
         "summary_writer": "template",
@@ -288,37 +289,37 @@
         "critique": []
       },
       "inputs": {
-        "collect_complaints.complaints_raw": "4e3e8dfb189a8b27764b55baead077cb502898c1c4eaacea1d5cd474d9f8ddea",
-        "collect_complaints.collection_coverage": "481130788be7334f3171a604e91bb17a5d5ffdc17b26697aa1856b8b83499ad6",
+        "collect_complaints.complaints_raw": "5712fa96a595daae6f8a647a29238be888cfa76262a9da715d73995c44f09368",
+        "collect_complaints.collection_coverage": "3e73496040ed32435bed6f8c9d7ee22cd40d7539cbe8267621eb3395c9d7fd0c",
         "crawl_enforcement.enforcement_actions": "ae8f7042fec7907c0b7ef5e087ace939f2ce4ef8508e91aced77e63179794c0c",
-        "validate.complaints": "71b75ed866bbb2277462844201b115c70565db434a8235b3a3d0745b39f99573",
+        "validate.complaints": "ae5cbbc346a1d41c5be57d06030296531a5cfd8d0caf46cbe3f6be35f3b576e8",
         "validate.quarantine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "validate.quality_report": "252fb99981f68010b15e15601e6f4eaa162bdc68e269e8ed9afa7b7569f7eda8",
-        "spikes.spikes": "f6dba95c538165cac5b6d6b35712b1f20af91f6db226faaf62748e6098d20113",
-        "spikes.monthly_totals": "a73ea554df462a35919c1c47ace5a53ce71ab120554d2faa6bc2b79062290ea1",
-        "relief.relief_model": "796ddbb19f11c108ef239e1c5d7d372c1a37368fff17f90289e36c39e4d2a24a",
-        "link.company_profiles": "31504256c511fcafa0f1e53fa8725d26fc0eb4b6521da6072fc947ba38bd8120",
-        "link.linked_companies": "ff9f2a49feab179c750a164b5d5c0ce6fa02057e0c33b34a8bc335ee1c99ba26"
+        "validate.quality_report": "d0f85fef66424d445a55bc78d050629938c3acf476f3c08a15625b56277f2a37",
+        "spikes.spikes": "ad21cb0d75f392ff554931fe0f457ee5b827b2f5b91e6e4037caa840bfba5b97",
+        "spikes.monthly_totals": "98ac57380ef1f006e9ddd0fd3db4082902348537894eceb5fd12d3c6e0195ca6",
+        "relief.relief_model": "05e97d3e0a2178a1d700fdcf0a937e3e1822df5cef2c1a653c63b9dc770a58eb",
+        "link.company_profiles": "78baf6e08a7bb9d133b041d6d63290aa6602a3f908d109f03a57f7e4f8df86ba",
+        "link.linked_companies": "40cba933abf2b2ab982caae417b96bbea11a75aa5cf317a33fd4c5d4cdf5926f"
       },
       "artifacts": {
         "facts": {
           "path": "artifacts/report/facts.json",
-          "sha256": "6f89f56afbc8f0aca5bf378232b59fb95628ca82c8f99ba1b1dea1a18d9678cd",
+          "sha256": "0393749b48c08f7b03f5ea6bf5d39d06f33c57a020f8373a8e76a59c757c9e40",
           "rows": null
         },
         "brief": {
           "path": "artifacts/report/brief.md",
-          "sha256": "cc4d2bb1775c31e5ccac40ba2bd0f5aaa23c5569bb51d6d7e74fe423fdfa11fb",
+          "sha256": "5bf91bbb9d1caed9fe0109ab16707024776f32d1aa6180382666f90a395bc874",
           "rows": null
         },
         "monthly.png": {
           "path": "artifacts/report/monthly.png",
-          "sha256": "7460e47028f50ad2b88a92ee15506aeeb675c944ac6e800870df8f1bab2e067c",
+          "sha256": "5f1a10ad4d1a823d4a51b908ca2fbb47289647e316e6ce475348d543380e482d",
           "rows": null
         },
         "companies.png": {
           "path": "artifacts/report/companies.png",
-          "sha256": "a86dac1d80b64344053514dc2998da76a5dde747a2f53269df72d22df34f310e",
+          "sha256": "bd7aea0a09d08f5ffdcce82d8523e51e4c8f6d7c4b92a34068180b19a6175193",
           "rows": null
         }
       }
@@ -331,8 +332,8 @@
       "needs": [
         "report"
       ],
-      "fingerprint": "f931aa15826b61e0af54",
-      "seconds": 0.004,
+      "fingerprint": "ba477da6949c103d4b57",
+      "seconds": 0.005,
       "error": null,
       "metrics": {
         "numbers_checked": 126,
@@ -341,10 +342,10 @@
         "passed": true
       },
       "inputs": {
-        "report.facts": "6f89f56afbc8f0aca5bf378232b59fb95628ca82c8f99ba1b1dea1a18d9678cd",
-        "report.brief": "cc4d2bb1775c31e5ccac40ba2bd0f5aaa23c5569bb51d6d7e74fe423fdfa11fb",
-        "report.monthly.png": "7460e47028f50ad2b88a92ee15506aeeb675c944ac6e800870df8f1bab2e067c",
-        "report.companies.png": "a86dac1d80b64344053514dc2998da76a5dde747a2f53269df72d22df34f310e"
+        "report.facts": "0393749b48c08f7b03f5ea6bf5d39d06f33c57a020f8373a8e76a59c757c9e40",
+        "report.brief": "5bf91bbb9d1caed9fe0109ab16707024776f32d1aa6180382666f90a395bc874",
+        "report.monthly.png": "5f1a10ad4d1a823d4a51b908ca2fbb47289647e316e6ce475348d543380e482d",
+        "report.companies.png": "bd7aea0a09d08f5ffdcce82d8523e51e4c8f6d7c4b92a34068180b19a6175193"
       },
       "artifacts": {
         "critic_report": {

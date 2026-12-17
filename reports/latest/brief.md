@@ -4,7 +4,7 @@ _CFPB Consumer Complaint Database, product "Money transfer, virtual currency, or
 
 ## Summary
 
-Consumers filed 136,912 complaints about money transfers, payment apps and virtual currency between 2023-12 and 2026-11. The latest twelve months had 40,949, down 48.6% on the twelve before. Block, Inc. drew the most (51,172, 37.4% of all), and five companies account for 73.2%. The detector flagged 64 company-month spikes across 26 companies; the sharpest was Early Warning Services, LLC in 2025-01, at 16,167 complaints, 468.6x its usual month. Only 8.9% of recent complaints ended in money back; the model ranks complaints so that the top tenth get relief at 34.7%, a 3.9x lift (ROC-AUC 0.851 on months it never saw). 15 of the complained-about companies also appear in CFPB enforcement actions, with $5.47 billion in civil penalties between them.
+Consumers filed 140,402 complaints about money transfers, payment apps and virtual currency between 2023-12 and 2026-11. The latest twelve months had 40,949, down 50.8% on the twelve before. Block, Inc. drew the most (54,278, 38.7% of all), and five companies account for 73.9%. The detector flagged 64 company-month spikes across 26 companies; the sharpest was Early Warning Services, LLC in 2025-01, at 16,521 complaints, 478.9x its usual month. Only 8.9% of recent complaints ended in money back; the model ranks complaints so that the top tenth get relief at 34.1%, a 3.8x lift (ROC-AUC 0.851 on months it never saw). 15 of the complained-about companies also appear in CFPB enforcement actions, with $5.47 billion in civil penalties between them.
 
 ![monthly.png](monthly.png)
 ![companies.png](companies.png)
@@ -13,35 +13,35 @@ Consumers filed 136,912 complaints about money transfers, payment apps and virtu
 
 | Company | Month | Complaints | Usual month | Ratio | Main issue |
 |---|---|---:|---:|---:|---|
-| Early Warning Services, LLC | 2025-01 | 16,167 | 34 | 468.6x | Other transaction problem |
-| Block, Inc. | 2025-01 | 27,360 | 154 | 178.2x | Other transaction problem |
+| Early Warning Services, LLC | 2025-01 | 16,521 | 34 | 478.9x | Other transaction problem |
+| Block, Inc. | 2025-01 | 30,466 | 154 | 198.5x | Other transaction problem |
 | Block, Inc. | 2025-02 | 3,397 | 160 | 21.2x | Other transaction problem |
 | Early Warning Services, LLC | 2025-02 | 1,313 | 37 | 35.5x | Other transaction problem |
 | TClub Inc | 2026-02 | 51 | 0 | 51.0x | Money was not available when promised |
-| NAVY FEDERAL CREDIT UNION | 2025-01 | 81 | 15 | 5.4x | Other transaction problem |
+| NAVY FEDERAL CREDIT UNION | 2025-01 | 82 | 15 | 5.5x | Other transaction problem |
 | Block, Inc. | 2025-03 | 1,399 | 166 | 8.4x | Other transaction problem |
-| BANK OF AMERICA, NATIONAL ASSOCIATION | 2025-01 | 349 | 77 | 4.5x | Fraud or scam |
+| BANK OF AMERICA, NATIONAL ASSOCIATION | 2025-01 | 358 | 77 | 4.7x | Fraud or scam |
 | Chime Financial Inc | 2025-10 | 735 | 65 | 11.3x | Other transaction problem |
-| JPMORGAN CHASE & CO. | 2025-01 | 507 | 116 | 4.4x | Fraud or scam |
+| JPMORGAN CHASE & CO. | 2025-01 | 516 | 116 | 4.5x | Fraud or scam |
 
 ## Most complained-about companies
 
 | Company | Complaints | Last 6 vs prior 6 | Money back | On time | Enforcement |
 |---|---:|---:|---:|---:|---|
-| Block, Inc. | 51,172 | +5.9% | 0.0% | 98.9% | [2025-01-16](https://www.consumerfinance.gov/enforcement/actions/block-inc/) $55.0 million |
-| Early Warning Services, LLC | 20,458 | -24.8% | 0.0% | 100.0% | [2024-12-20](https://www.consumerfinance.gov/enforcement/actions/early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na/) n/a |
-| Paypal Holdings, Inc | 19,182 | +34.2% | 15.9% | 100.0% |  |
-| JPMORGAN CHASE & CO. | 5,149 | -4.0% | 3.9% | 100.0% | [2017-08-02](https://www.consumerfinance.gov/enforcement/actions/jpmorgan-chase-bank-na/) $4.6 million; [2015-01-22](https://www.consumerfinance.gov/enforcement/actions/genuine-title-jp-morgan/) n/a |
-| WELLS FARGO & COMPANY | 4,256 | -15.6% | 6.1% | 100.0% | [2022-12-20](https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2022/) $3.70 billion; [2018-04-20](https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2018/) $1.00 billion |
-| BANK OF AMERICA, NATIONAL ASSOCIATION | 3,959 | -0.8% | 20.1% | 99.6% | [2023-11-28](https://www.consumerfinance.gov/enforcement/actions/bank-of-america-na-hmda-data-2023/) $12.0 million; [2023-07-11](https://www.consumerfinance.gov/enforcement/actions/bank-of-america-n-a-fees/) $60.0 million |
+| Block, Inc. | 54,278 | +5.9% | 0.0% | 99.0% | [2025-01-16](https://www.consumerfinance.gov/enforcement/actions/block-inc/) $55.0 million |
+| Early Warning Services, LLC | 20,812 | -24.8% | 0.0% | 100.0% | [2024-12-20](https://www.consumerfinance.gov/enforcement/actions/early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na/) n/a |
+| Paypal Holdings, Inc | 19,183 | +34.2% | 15.9% | 100.0% |  |
+| JPMORGAN CHASE & CO. | 5,158 | -4.0% | 3.9% | 100.0% | [2017-08-02](https://www.consumerfinance.gov/enforcement/actions/jpmorgan-chase-bank-na/) $4.6 million; [2015-01-22](https://www.consumerfinance.gov/enforcement/actions/genuine-title-jp-morgan/) n/a |
+| WELLS FARGO & COMPANY | 4,260 | -15.6% | 6.1% | 100.0% | [2022-12-20](https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2022/) $3.70 billion; [2018-04-20](https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-na-2018/) $1.00 billion |
+| BANK OF AMERICA, NATIONAL ASSOCIATION | 3,968 | -0.8% | 20.1% | 99.6% | [2023-11-28](https://www.consumerfinance.gov/enforcement/actions/bank-of-america-na-hmda-data-2023/) $12.0 million; [2023-07-11](https://www.consumerfinance.gov/enforcement/actions/bank-of-america-n-a-fees/) $60.0 million |
 | Chime Financial Inc | 3,751 | +3.0% | 3.6% | 100.0% | [2024-05-07](https://www.consumerfinance.gov/enforcement/actions/chime-financial-inc/) $3.2 million |
 | Coinbase, Inc. | 3,207 | -26.7% | 26.4% | 99.2% |  |
 | ROBINHOOD MARKETS INC. | 2,209 | -15.3% | 0.0% | 89.6% |  |
 | WESTERN UNION COMPANY, THE | 1,289 | +29.8% | 0.6% | 100.0% |  |
 | TransferWise Ltd | 1,182 | +19.9% | 13.0% | 95.3% |  |
 | CITIBANK, N.A. | 1,145 | +16.4% | 13.6% | 99.9% |  |
-| CAPITAL ONE FINANCIAL CORPORATION | 961 | +35.7% | 4.7% | 100.0% | [2025-01-14](https://www.consumerfinance.gov/enforcement/actions/capital-one-national-association-and-capital-one-financial-corporation/) n/a |
-| NAVY FEDERAL CREDIT UNION | 790 | -8.9% | 9.8% | 100.0% | [2024-11-07](https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/) n/a; [2016-10-11](https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union/) $28.5 million |
+| CAPITAL ONE FINANCIAL CORPORATION | 962 | +35.7% | 4.7% | 100.0% | [2025-01-14](https://www.consumerfinance.gov/enforcement/actions/capital-one-national-association-and-capital-one-financial-corporation/) n/a |
+| NAVY FEDERAL CREDIT UNION | 791 | -8.9% | 9.8% | 100.0% | [2024-11-07](https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/) n/a; [2016-10-11](https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union/) $28.5 million |
 | Winklevoss Exchange LLC | 738 | -20.1% | 0.0% | 99.3% |  |
 
 ## Who gets money back
@@ -51,12 +51,12 @@ Logistic regression on what is known at filing time (issue, sub-issue, product, 
 | Metric | Model | Company-only baseline |
 |---|---:|---:|
 | ROC-AUC | 0.851 | 0.795 |
-| PR-AUC | 0.293 | 0.211 |
-| Relief rate, top tenth | 34.7% | |
+| PR-AUC | 0.291 | 0.211 |
+| Relief rate, top tenth | 34.1% | |
 | Relief rate, all | 8.9% | |
 
-Strongest signals for relief: company = TapTap Send Inc.; company = Coinbase, Inc.; company = MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC; company = WorldRemit Corp.; company = Credit Karma, LLC.
+Strongest signals for relief: company = TapTap Send Inc.; company = Coinbase, Inc.; company = Chime Inc.; company = ALLY FINANCIAL INC.; company = MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC.
 
 ## Data quality
 
-136,912 rows collected, 136,912 passed validation, 0 quarantined, 0 duplicates removed. 386 enforcement actions indexed.
+140,402 rows collected, 140,402 passed validation, 0 quarantined, 0 duplicates removed. 386 enforcement actions indexed.

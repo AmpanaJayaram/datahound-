@@ -1,19 +1,30 @@
-{"ts": 1797529242.462, "event": "run_started", "task": null, "pipeline": "payments_radar", "run_id": "20261217T174042Z-bdd7ab"}
-{"ts": 1797529242.462, "event": "task_started", "task": "collect_complaints", "agent": "cfpb_complaints", "attempt": 1}
-{"ts": 1797529242.48, "event": "task_cached", "task": "crawl_enforcement", "fingerprint": "7eb37d6f4049985b5525"}
-{"ts": 1797529245.152, "event": "task_succeeded", "task": "collect_complaints", "seconds": 2.69, "error": null}
-{"ts": 1797529245.211, "event": "task_cached", "task": "validate", "fingerprint": "0fccf9c1cfb3c635161a"}
-{"ts": 1797529245.212, "event": "task_cached", "task": "scout", "fingerprint": "17fe5ca1a4beb056651c"}
-{"ts": 1797529245.212, "event": "task_cached", "task": "spikes", "fingerprint": "bd303ef5fd55e8cc0e66"}
-{"ts": 1797529245.212, "event": "task_cached", "task": "relief", "fingerprint": "0c4b1388a4121d51d95b"}
-{"ts": 1797529245.212, "event": "task_cached", "task": "scout.detail_00", "fingerprint": "b4805d6ac413e382368c"}
-{"ts": 1797529245.213, "event": "task_cached", "task": "scout.detail_01", "fingerprint": "722258058042c80a2242"}
-{"ts": 1797529245.213, "event": "task_cached", "task": "scout.detail_02", "fingerprint": "e06f046d7990ac45f5c4"}
-{"ts": 1797529245.213, "event": "task_cached", "task": "scout.detail_03", "fingerprint": "f923c5bba5be6dfaadb4"}
-{"ts": 1797529245.213, "event": "task_cached", "task": "scout.detail_04", "fingerprint": "99218a17b94e86738262"}
-{"ts": 1797529245.213, "event": "task_cached", "task": "scout.detail_05", "fingerprint": "7482a724eb82a164409a"}
-{"ts": 1797529245.214, "event": "task_cached", "task": "link", "fingerprint": "abc8fd564f4fcbb57173"}
-{"ts": 1797529245.214, "event": "task_started", "task": "report", "agent": "reporter", "attempt": 1}
-{"ts": 1797529247.57, "event": "task_succeeded", "task": "report", "seconds": 2.356, "error": null}
-{"ts": 1797529247.57, "event": "task_started", "task": "critic", "agent": "critic", "attempt": 1}
-{"ts": 1797529247.575, "event": "task_succeeded", "task": "critic", "seconds": 0.004, "error": null}
+{"ts": 1797529390.103, "event": "run_started", "task": null, "pipeline": "payments_radar", "run_id": "20261217T174310Z-0f3499"}
+{"ts": 1797529390.103, "event": "task_started", "task": "collect_complaints", "agent": "cfpb_complaints", "attempt": 1}
+{"ts": 1797529390.123, "event": "task_cached", "task": "crawl_enforcement", "fingerprint": "7eb37d6f4049985b5525"}
+{"ts": 1797529402.306, "event": "task_succeeded", "task": "collect_complaints", "seconds": 12.203, "error": null}
+{"ts": 1797529402.363, "event": "task_started", "task": "validate", "agent": "validator", "attempt": 1}
+{"ts": 1797529405.591, "event": "task_succeeded", "task": "validate", "seconds": 3.228, "error": null}
+{"ts": 1797529405.684, "event": "task_started", "task": "scout", "agent": "enforcement_scout", "attempt": 1}
+{"ts": 1797529406.573, "event": "task_spawned", "task": "scout.detail_00", "parent": "scout", "agent": "enforcement_detail"}
+{"ts": 1797529406.573, "event": "task_spawned", "task": "scout.detail_01", "parent": "scout", "agent": "enforcement_detail"}
+{"ts": 1797529406.573, "event": "task_spawned", "task": "scout.detail_02", "parent": "scout", "agent": "enforcement_detail"}
+{"ts": 1797529406.573, "event": "task_spawned", "task": "scout.detail_03", "parent": "scout", "agent": "enforcement_detail"}
+{"ts": 1797529406.573, "event": "task_spawned", "task": "scout.detail_04", "parent": "scout", "agent": "enforcement_detail"}
+{"ts": 1797529406.573, "event": "task_spawned", "task": "scout.detail_05", "parent": "scout", "agent": "enforcement_detail"}
+{"ts": 1797529406.574, "event": "task_succeeded", "task": "scout", "seconds": 0.89, "error": null}
+{"ts": 1797529406.574, "event": "task_started", "task": "spikes", "agent": "spike_detector", "attempt": 1}
+{"ts": 1797529409.891, "event": "task_succeeded", "task": "spikes", "seconds": 3.317, "error": null}
+{"ts": 1797529409.892, "event": "task_started", "task": "relief", "agent": "relief_model", "attempt": 1}
+{"ts": 1797529412.743, "event": "task_succeeded", "task": "relief", "seconds": 2.851, "error": null}
+{"ts": 1797529412.744, "event": "task_cached", "task": "scout.detail_00", "fingerprint": "b4805d6ac413e382368c"}
+{"ts": 1797529412.744, "event": "task_cached", "task": "scout.detail_01", "fingerprint": "722258058042c80a2242"}
+{"ts": 1797529412.745, "event": "task_cached", "task": "scout.detail_02", "fingerprint": "e06f046d7990ac45f5c4"}
+{"ts": 1797529412.745, "event": "task_cached", "task": "scout.detail_03", "fingerprint": "f923c5bba5be6dfaadb4"}
+{"ts": 1797529412.745, "event": "task_cached", "task": "scout.detail_04", "fingerprint": "99218a17b94e86738262"}
+{"ts": 1797529412.746, "event": "task_cached", "task": "scout.detail_05", "fingerprint": "7482a724eb82a164409a"}
+{"ts": 1797529412.746, "event": "task_started", "task": "link", "agent": "enforcement_linker", "attempt": 1}
+{"ts": 1797529414.442, "event": "task_succeeded", "task": "link", "seconds": 1.696, "error": null}
+{"ts": 1797529414.442, "event": "task_started", "task": "report", "agent": "reporter", "attempt": 1}
+{"ts": 1797529415.234, "event": "task_succeeded", "task": "report", "seconds": 0.792, "error": null}
+{"ts": 1797529415.235, "event": "task_started", "task": "critic", "agent": "critic", "attempt": 1}
+{"ts": 1797529415.24, "event": "task_succeeded", "task": "critic", "seconds": 0.005, "error": null}

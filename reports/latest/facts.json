@@ -2,7 +2,7 @@
   "companies": [
     {
       "company": "Block, Inc.",
-      "complaints": 51172,
+      "complaints": 54278,
       "enforcement_actions": [
         {
           "civil_penalty_usd": 55000000.0,
@@ -25,13 +25,13 @@
         "2025-05",
         "2025-06"
       ],
-      "timely_rate": 0.9889,
+      "timely_rate": 0.9895,
       "top_issue": "Other transaction problem",
       "total_penalties_usd": 55000000.0
     },
     {
       "company": "Early Warning Services, LLC",
-      "complaints": 20458,
+      "complaints": 20812,
       "enforcement_actions": [
         {
           "civil_penalty_usd": null,
@@ -60,7 +60,7 @@
     },
     {
       "company": "Paypal Holdings, Inc",
-      "complaints": 19182,
+      "complaints": 19183,
       "enforcement_actions": [],
       "growth_pct": 34.2,
       "last_6_months": 6375,
@@ -77,7 +77,7 @@
     },
     {
       "company": "JPMORGAN CHASE & CO.",
-      "complaints": 5149,
+      "complaints": 5158,
       "enforcement_actions": [
         {
           "civil_penalty_usd": 4600000.0,
@@ -115,7 +115,7 @@
       "growth_pct": -4.0,
       "last_6_months": 885,
       "prior_6_months": 922,
-      "relief_rate": 0.0386,
+      "relief_rate": 0.0385,
       "spike_months": [
         "2025-01"
       ],
@@ -125,7 +125,7 @@
     },
     {
       "company": "WELLS FARGO & COMPANY",
-      "complaints": 4256,
+      "complaints": 4260,
       "enforcement_actions": [
         {
           "civil_penalty_usd": 3700000000.0,
@@ -171,7 +171,7 @@
       "growth_pct": -15.6,
       "last_6_months": 761,
       "prior_6_months": 902,
-      "relief_rate": 0.0607,
+      "relief_rate": 0.0606,
       "spike_months": [
         "2025-01"
       ],
@@ -181,7 +181,7 @@
     },
     {
       "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
-      "complaints": 3959,
+      "complaints": 3968,
       "enforcement_actions": [
         {
           "civil_penalty_usd": 12000000.0,
@@ -243,7 +243,7 @@
       "growth_pct": -0.8,
       "last_6_months": 756,
       "prior_6_months": 762,
-      "relief_rate": 0.2007,
+      "relief_rate": 0.2008,
       "spike_months": [
         "2025-01",
         "2025-08"
@@ -357,7 +357,7 @@
     },
     {
       "company": "CAPITAL ONE FINANCIAL CORPORATION",
-      "complaints": 961,
+      "complaints": 962,
       "enforcement_actions": [
         {
           "civil_penalty_usd": null,
@@ -382,7 +382,7 @@
     },
     {
       "company": "NAVY FEDERAL CREDIT UNION",
-      "complaints": 790,
+      "complaints": 791,
       "enforcement_actions": [
         {
           "civil_penalty_usd": null,
@@ -404,7 +404,7 @@
       "growth_pct": -8.9,
       "last_6_months": 154,
       "prior_6_months": 169,
-      "relief_rate": 0.0978,
+      "relief_rate": 0.0976,
       "spike_months": [
         "2025-01",
         "2026-04",
@@ -437,18 +437,18 @@
     "available_in_api": 140402,
     "last_12_months": 40949,
     "peak_month": "2025-01",
-    "peak_month_count": 46253,
-    "prior_12_months": 79711,
-    "top5_company_share": 0.732,
-    "total": 136912,
-    "yoy_change_pct": -48.6
+    "peak_month_count": 49743,
+    "prior_12_months": 83201,
+    "top5_company_share": 0.7385,
+    "total": 140402,
+    "yoy_change_pct": -50.8
   },
   "data_quality": {
     "duplicates_removed": 0,
-    "input_rows": 136912,
+    "input_rows": 140402,
     "invalid_rate": 0.0,
     "quarantined": 0,
-    "valid_rows": 136912
+    "valid_rows": 140402
   },
   "enforcement": {
     "actions_indexed": 386,
@@ -459,32 +459,32 @@
     "base_rate": 0.0895,
     "baseline_company_prior_pr_auc": 0.2114,
     "baseline_company_prior_roc_auc": 0.7951,
-    "pr_auc": 0.2931,
-    "roc_auc": 0.8514,
+    "pr_auc": 0.2908,
+    "roc_auc": 0.8505,
     "status": "ok",
     "test_months": "2026-04 to 2026-11",
     "test_rows": 26566,
-    "top_decile_lift": 3.88,
-    "top_decile_relief_rate": 0.3471,
+    "top_decile_lift": 3.81,
+    "top_decile_relief_rate": 0.3411,
     "top_negative_features": [
-      "company = Early Warning Services, LLC",
       "company = Block, Inc.",
+      "company = Early Warning Services, LLC",
       "company = ROBINHOOD MARKETS INC.",
-      "company = Remitly, Inc.",
-      "company = Winklevoss Exchange LLC"
+      "issue = Managing, opening, or closing your mobile wallet account",
+      "company = WESTERN UNION COMPANY, THE"
     ],
     "top_positive_features": [
       "company = TapTap Send Inc.",
       "company = Coinbase, Inc.",
-      "company = MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC",
-      "company = WorldRemit Corp.",
-      "company = Credit Karma, LLC",
-      "company = AMERICAN EXPRESS COMPANY",
       "company = Chime Inc.",
-      "company = BANK OF AMERICA, NATIONAL ASSOCIATION"
+      "company = ALLY FINANCIAL INC.",
+      "company = MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC",
+      "company = DISCOVER BANK",
+      "company = Credit Karma, LLC",
+      "company = AMERICAN EXPRESS COMPANY"
     ],
     "train_months": "2023-12 to 2026-03",
-    "train_rows": 108749
+    "train_rows": 112239
   },
   "spikes": {
     "companies": 26,
@@ -492,23 +492,23 @@
     "list": [
       {
         "baseline_median": 34.5,
-        "count": 16167,
+        "count": 16521,
         "entity": "Early Warning Services, LLC",
         "month": "2025-01",
-        "ratio": 468.61,
-        "robust_z": 1360.17,
+        "ratio": 478.87,
+        "robust_z": 1390.02,
         "top_issue": "Other transaction problem",
-        "top_issue_share": 0.858
+        "top_issue_share": 0.857
       },
       {
         "baseline_median": 153.5,
-        "count": 27360,
+        "count": 30466,
         "entity": "Block, Inc.",
         "month": "2025-01",
-        "ratio": 178.24,
-        "robust_z": 1112.17,
+        "ratio": 198.48,
+        "robust_z": 1239.14,
         "top_issue": "Other transaction problem",
-        "top_issue_share": 0.902
+        "top_issue_share": 0.908
       },
       {
         "baseline_median": 160.0,
@@ -542,13 +542,13 @@
       },
       {
         "baseline_median": 15.0,
-        "count": 81,
+        "count": 82,
         "entity": "NAVY FEDERAL CREDIT UNION",
         "month": "2025-01",
-        "ratio": 5.4,
-        "robust_z": 29.68,
+        "ratio": 5.47,
+        "robust_z": 30.13,
         "top_issue": "Other transaction problem",
-        "top_issue_share": 0.309
+        "top_issue_share": 0.305
       },
       {
         "baseline_median": 166.0,
@@ -562,11 +562,11 @@
       },
       {
         "baseline_median": 77.0,
-        "count": 349,
+        "count": 358,
         "entity": "BANK OF AMERICA, NATIONAL ASSOCIATION",
         "month": "2025-01",
-        "ratio": 4.53,
-        "robust_z": 28.23,
+        "ratio": 4.65,
+        "robust_z": 29.16,
         "top_issue": "Fraud or scam",
         "top_issue_share": 0.321
       },
@@ -582,20 +582,20 @@
       },
       {
         "baseline_median": 116.0,
-        "count": 507,
+        "count": 516,
         "entity": "JPMORGAN CHASE & CO.",
         "month": "2025-01",
-        "ratio": 4.37,
-        "robust_z": 22.93,
+        "ratio": 4.45,
+        "robust_z": 23.46,
         "top_issue": "Fraud or scam",
-        "top_issue_share": 0.339
+        "top_issue_share": 0.337
       }
     ]
   },
   "top_company": {
-    "complaints": 51172,
+    "complaints": 54278,
     "name": "Block, Inc.",
-    "share": 0.3738
+    "share": 0.3866
   },
   "window": {
     "first_month": "2023-12",
